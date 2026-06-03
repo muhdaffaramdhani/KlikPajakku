@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KlikPajakku! - Portal perpajakan digital resmi yang inklusif dan ramah aksesibilitas. Simulasikan perhitungan dan pelaporan SPT Tahunan Anda dengan mudah dan akurat.">
+  <title>KlikPajakku! - Portal Pajak Digital Resmi</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Core Accessibility Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-default font-normal bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col transition-colors duration-300">
+
+  <!-- UTILITY TOP BAR -->
+  <div class="bg-[#0f172a] text-slate-400 text-xs py-2.5 border-b border-white/5" data-read="Bilah atas otoritas. Direktorat Jenderal Pajak, Kementerian Keuangan Republik Indonesia.">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center flex-wrap gap-2">
+      <div class="flex items-center gap-3">
+        <span class="font-medium tracking-wide">Direktorat Jenderal Pajak - Kementerian Keuangan Republik Indonesia</span>
+        <span class="hidden sm:inline text-slate-600">|</span>
+        <span class="hidden sm:inline text-slate-500">Layanan Resmi Perpajakan Digital</span>
+      </div>
+      <div class="utility-right flex items-center gap-3">
+        <!-- Dynamic Auth Button in Top Bar -->
+        <button id="auth-status-btn" class="bg-blue-600 hover:bg-blue-700 text-white border border-blue-500 hover:border-blue-600 px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition active:scale-95" aria-label="Aksi Masuk atau Daftar Akun" data-read="Tombol: Masuk atau Daftar. Klik untuk login ke sistem.">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 5C13.66 5 15 6.34 15 8C15 9.66 13.66 11 12 11C10.34 11 9 9.66 9 8C9 6.34 10.34 5 12 5ZM12 19.2C9.5 19.2 7.29 17.92 6 15.98C6.03 13.99 10 12.9 12 12.9C13.99 12.9 17.97 13.99 18 15.98C16.71 17.92 14.5 19.2 12 19.2Z" fill="currentColor"/>
+          </svg>
+          <span id="auth-btn-label">Masuk / Daftar</span>
+        </button>
+        
+        <!-- Accessibility Button -->
+        <button id="accessibility-btn" class="bg-white/10 hover:bg-white/20 text-white border border-white/15 px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition active:scale-95" aria-label="Buka Panel Aksesibilitas" data-read="Tombol: Buka Panel Aksesibilitas. Klik untuk merubah ukuran teks, mengaktifkan pembaca suara, atau memilih tema warna.">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 4C13.1 4 14 4.9 14 6C14 7.1 13.1 8 12 8C10.9 8 10 7.1 10 6C10 4.9 10.9 4 12 4ZM17 11H13V18H11V11H7V9H17V11Z" fill="currentColor"/>
+          </svg>
+          <span>Aksesibilitas</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER & NAVBAR -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+      <div class="logo-area flex items-center gap-3" data-read="Logo KlikPajakku!. Portal Pajak Digital Resmi.">
+        <div class="logo-icon-wrapper w-11 h-11 bg-gradient-to-br from-blue-700 to-blue-900 text-white rounded-lg flex items-center justify-center shadow-md">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="currentColor"/>
+            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="logo-title font-heading text-xl font-extrabold tracking-tight text-slate-900 leading-tight">KlikPajakku!</span>
+          <span class="logo-subtitle text-[10px] font-bold uppercase tracking-wider text-slate-500">Portal Pajak Digital Resmi</span>
+        </div>
+      </div>
+
+      <!-- Hamburger Menu Button -->
+      <button class="mobile-menu-toggle flex flex-col justify-between w-7 h-5 md:hidden cursor-pointer focus:outline-none" id="mobile-toggle" aria-label="Buka Menu Navigasi" data-read="Tombol: Menu Seluler">
+        <span class="hamburger-bar h-[3px] w-full bg-slate-700 rounded transition-all duration-300"></span>
+        <span class="hamburger-bar h-[3px] w-full bg-slate-700 rounded transition-all duration-300"></span>
+        <span class="hamburger-bar h-[3px] w-full bg-slate-700 rounded transition-all duration-300"></span>
+      </button>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="hidden md:block" id="main-nav">
+        <ul class="nav-list flex gap-1.5 list-none">
+          <li>
+            <button class="nav-tab active px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-2 transition" data-tab="tab-beranda" data-read="Menu Tab: Beranda. Halaman utama status pajak Anda.">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 20V14H14V20H19V12H22L12 3L2 12H5V20H10Z" fill="currentColor"/></svg>
+              <span>Beranda</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-tab px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-2 transition" data-tab="tab-hitung" id="nav-tab-hitung" data-read="Menu Tab: Hitung dan Bayar Pajak.">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V5H19V19ZM11.5 6H12.5V8.5H15V9.5H12.5V12H11.5V9.5H9V8.5H11.5V6ZM16.2 16.2L15.5 15.5L16.2 14.8L16.9 15.5L16.2 16.2ZM15.5 16.2L14.8 15.5L15.5 14.8L16.2 15.5L15.5 16.2ZM8 14H12V15H8V14ZM8 16.5H12V17.5H8V16.5Z" fill="currentColor"/></svg>
+              <span>Hitung &amp; Lapor <span class="lock-badge text-xs ml-0.5" id="lock-badge-hitung">🔒</span></span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-tab px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-2 transition" data-tab="tab-riwayat" id="nav-tab-riwayat" data-read="Menu Tab: Riwayat Pajak Saya.">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 3C8.03 3 4 7.03 4 12H1L4.89 15.89L4.9 16L9 12H6C6 8.13 9.13 5 13 5C16.87 5 20 8.13 20 12C20 15.87 16.87 19 13 19C11.07 19 9.32 18.21 8.06 16.94L6.64 18.36C8.27 19.99 10.51 21 13 21C17.97 21 22 16.97 22 12C22 7.03 17.97 3 13 3ZM12 8V13L16.28 15.54L17 14.33L13.5 12.25V8H12Z" fill="currentColor"/></svg>
+              <span>Riwayat SPT <span class="lock-badge text-xs ml-0.5" id="lock-badge-riwayat">🔒</span></span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-tab px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-2 transition" data-tab="tab-panduan" data-read="Menu Tab: Panduan Perpajakan.">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z" fill="currentColor"/></svg>
+              <span>Panduan Pajak</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-tab px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-2 transition" data-tab="tab-tentang" data-read="Menu Tab: Tentang KlikPajakku.">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V11H13V17ZM13 9H11V7H13V9Z" fill="currentColor"/></svg>
+              <span>Tentang</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ACCESSIBILITY DRAWER (PANEL AKSESIBILITAS) -->
+  <div id="accessibility-drawer" class="acc-drawer fixed inset-0 z-50 invisible transition-all duration-300" role="dialog" aria-modal="true" aria-label="Panel Pengaturan Aksesibilitas">
+    <div class="drawer-overlay absolute inset-0 bg-slate-900/40 backdrop-blur-sm opacity-0 transition-opacity duration-300" id="drawer-overlay-btn"></div>
+    <div class="drawer-content absolute top-0 right-0 w-full max-w-[90vw] sm:max-w-[28rem] h-full bg-white shadow-2xl flex flex-col">
+      <div class="drawer-header p-5 border-b border-slate-200 flex justify-between items-center bg-slate-50 transition-colors">
+        <div class="drawer-header-title flex items-center gap-2.5 text-slate-900 font-heading">
+          <svg class="w-5 h-5 text-blue-600" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 4C13.1 4 14 4.9 14 6C14 7.1 13.1 8 12 8C10.9 8 10 7.1 10 6C10 4.9 10.9 4 12 4ZM17 11H13V18H11V11H7V9H17V11Z" fill="currentColor"/>
+          </svg>
+          <h2 class="text-base font-extrabold" data-read="Panel Aksesibilitas. Sesuaikan tampilan untuk kenyamanan Anda.">Panel Aksesibilitas</h2>
+        </div>
+        <button id="drawer-close-btn" class="drawer-close text-slate-500 hover:text-slate-800 w-9 h-9 flex items-center justify-center rounded-full hover:bg-slate-100 transition focus:outline-none" aria-label="Tutup Panel Aksesibilitas" data-read="Tombol: Tutup Panel Aksesibilitas">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body p-6 overflow-y-auto flex-grow">
+        <!-- 1. FONT RESIZER -->
+        <div class="control-group mb-8 border-b border-slate-100 pb-8">
+          <label class="control-label flex items-center gap-2 text-sm font-bold text-slate-900 mb-4" data-read="Pengaturan Satu: Ukuran Tulisan.">
+            <span class="control-icon text-amber-600">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z" fill="currentColor"/></svg>
+            </span>
+            <span>1. Ukuran Tulisan</span>
+          </label>
+          <div class="btn-group grid grid-cols-3 gap-2">
+            <button id="font-normal-btn" class="accessibility-toggle-btn flex-1 border-2 border-slate-200 text-slate-700 bg-slate-50 px-4 py-3 rounded-lg font-bold text-sm min-h-[48px] transition active:scale-95" data-font="normal" aria-pressed="true" data-read="Tombol: Ukuran Normal.">Normal</button>
+            <button id="font-medium-btn" class="accessibility-toggle-btn flex-1 border-2 border-slate-200 text-slate-700 bg-slate-50 px-4 py-3 rounded-lg font-bold text-sm min-h-[48px] transition active:scale-95" data-font="medium" aria-pressed="false" data-read="Tombol: Ukuran Sedang.">Sedang</button>
+            <button id="font-large-btn" class="accessibility-toggle-btn flex-1 border-2 border-slate-200 text-slate-700 bg-slate-50 px-4 py-3 rounded-lg font-bold text-sm min-h-[48px] transition active:scale-95" data-font="large" aria-pressed="false" data-read="Tombol: Ukuran Besar.">Besar</button>
+          </div>
+        </div>
+
+        <!-- 2. VOICE READER -->
+        <div class="control-group mb-8 border-b border-slate-100 pb-8">
+          <div class="control-label-wrapper flex justify-between items-center mb-2">
+            <label class="control-label flex items-center gap-2 text-sm font-bold text-slate-900" data-read="Pengaturan Dua: Bantuan Suara.">
+              <span class="control-icon text-amber-600">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="currentColor"/></svg>
+              </span>
+              <span>2. Bantuan Suara (Voice Reader)</span>
+            </label>
+            <label class="switch-container" aria-label="Aktifkan Bantuan Suara">
+              <input type="checkbox" id="voice-reader-toggle">
+              <span class="slider-switch"></span>
+            </label>
+          </div>
+          <p class="control-desc text-xs text-slate-500 leading-relaxed mt-2">
+            Jika diaktifkan, arahkan mouse ke arah tulisan untuk mendengarkan suara pembaca.
+          </p>
+        </div>
+
+        <!-- 3. MODE BUTA WARNA (TOGGLE ONLY) -->
+        <div class="control-group mb-8">
+          <div class="control-label-wrapper flex justify-between items-center mb-2">
+            <label class="control-label flex items-center gap-2 text-sm font-bold text-slate-900" data-read="Pengaturan Tiga: Mode Buta Warna. Aktifkan toggle untuk mengubah tampilan menjadi hitam putih.">
+              <span class="control-icon text-amber-600">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93s3.05-7.44 7-7.93v15.86z" fill="currentColor"/></svg>
+              </span>
+              <span>3. Mode Buta Warna</span>
+            </label>
+            <label class="switch-container" aria-label="Aktifkan Mode Buta Warna">
+              <input type="checkbox" id="colorblind-toggle">
+              <span class="slider-switch"></span>
+            </label>
+          </div>
+          <p class="control-desc text-xs text-slate-500 leading-relaxed mt-2">
+            Jika <strong>ON</strong>: Tampilan berubah menjadi hitam, putih, dan abu-abu (grayscale) tanpa warna untuk aksesibilitas buta warna penuh.
+          </p>
+          <div class="mt-3 flex items-center gap-2">
+            <span id="colorblind-status-label" class="text-xs font-bold text-slate-500">Status: <span id="colorblind-status-text" class="text-slate-400">Nonaktif</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="main-content flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="content-container">
+
+      <!-- ==================== TAB 1: BERANDA ==================== -->
+      <section id="tab-beranda" class="tab-section active">
+        <!-- Hero Section -->
+        <div class="bg-gradient-to-r from-[#0f1c30] via-[#1e293b] to-[#0f1c30] text-white p-8 md:p-12 rounded-2xl mb-8 shadow-md relative overflow-hidden" data-read="Kartu Sambutan. Selamat Datang di KlikPajakku!. Portal Pajak Digital Resmi Indonesia.">
+          <div class="absolute inset-0 opacity-5 pointer-events-none">
+            <svg class="w-full h-full" viewBox="0 0 400 200" fill="none"><circle cx="350" cy="50" r="120" stroke="white" stroke-width="1"/><circle cx="50" cy="180" r="80" stroke="white" stroke-width="1"/></svg>
+          </div>
+          <div class="relative z-10">
+            <div class="flex items-center gap-2 mb-5">
+              <span class="inline-block bg-[#f4c34a] text-slate-900 font-extrabold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wide">Portal Resmi DJP</span>
+              <span class="inline-block bg-emerald-500/20 text-emerald-300 font-bold text-xs px-3 py-1 rounded-full border border-emerald-500/30">Tahun Pajak 2025</span>
+            </div>
+            <h1 class="font-heading text-2xl md:text-4xl font-extrabold tracking-tight mb-3">Selamat Datang di <span class="text-[#f4c34a]">KlikPajakku!</span>, <span id="wp-greeting-name">Wajib Pajak</span></h1>
+            <p class="text-sm md:text-base text-slate-300 max-w-2xl leading-relaxed mb-6">Portal perpajakan digital resmi yang memudahkan Anda menghitung, melaporkan, dan memantau kewajiban pajak secara mandiri dan akurat.</p>
+            <div class="flex flex-wrap gap-3">
+              <button id="cta-start-btn" class="bg-[#f4c34a] hover:bg-[#e2b33a] text-slate-900 text-sm font-extrabold px-6 py-3 rounded-xl flex items-center gap-2 active:scale-98 transition shadow">
+                <span>Mulai Hitung Pajak</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button id="cta-panduan-btn" class="bg-white/10 hover:bg-white/20 text-white text-sm font-semibold px-6 py-3 rounded-xl flex items-center gap-2 transition border border-white/20">
+                <span>Panduan SPT</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Banner -->
+        <div class="flex items-start md:items-center gap-4 p-6 rounded-2xl mb-8 shadow-sm border-l-[8px] border-red-500 bg-rose-50 text-rose-950 transition" id="tax-status-banner" data-read="Status Pajak Anda: BELUM DILAPORKAN. Silakan masuk akun terlebih dahulu.">
+          <div class="announcement-icon-wrapper text-red-500 flex-shrink-0" aria-hidden="true">
+            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L1 21H23L12 2ZM12 6L19.8 19.5H4.2L12 6ZM11 10V14H13V10H11ZM11 16V18H13V16H11Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="announcement-body flex-grow">
+            <h2 class="text-xs font-black tracking-widest opacity-80 mb-1 uppercase">STATUS SPT TAHUNAN 2025</h2>
+            <p class="text-base md:text-lg font-bold" id="dashboard-status-banner-text">
+              Status Pajak Anda (Tahun Pajak 2025): 
+              <strong class="inline-flex items-center gap-1.5 bg-red-500 text-white px-2.5 py-0.5 rounded text-sm md:text-base font-extrabold ml-1" id="wp-status-text">
+                <span class="status-icon-inline font-mono">[ ! ]</span> BELUM DILAPORKAN
+              </strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+          <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm flex items-start gap-4" data-read="Batas Akhir Pelaporan SPT: 31 Maret 2026.">
+            <div class="w-11 h-11 rounded-lg bg-red-50 text-red-500 flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-slate-500 block mb-0.5">Batas Pelaporan SPT</span>
+              <strong class="font-heading text-lg font-extrabold text-red-500" id="tax-deadline-text">31 Maret 2026</strong>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm flex items-start gap-4" data-read="Estimasi Tagihan Pajak Anda.">
+            <div class="w-11 h-11 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-slate-500 block mb-0.5">Estimasi Tagihan Pajak</span>
+              <strong class="font-heading text-lg font-extrabold text-slate-900" id="tax-estimate-text">Rp 0 <span class="text-xs font-normal text-slate-500">(Belum Dihitung)</span></strong>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm flex items-start gap-4">
+            <div class="w-11 h-11 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-slate-500 block mb-0.5">Status Akun</span>
+              <strong class="font-heading text-lg font-extrabold text-slate-900" id="account-status-text">Belum Login</strong>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm flex items-start gap-4">
+            <div class="w-11 h-11 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 6l-1-2H5v17h2v-7h5l1 2h7V6h-6zm4 8h-4l-1-2H7V6h5l1 2h5v6z" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-slate-500 block mb-0.5">Laporan Terakhir</span>
+              <strong class="font-heading text-lg font-extrabold text-slate-900" id="last-report-text">-</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="mb-10">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border-t border-b border-slate-200 py-8">
+            <div class="flex flex-col items-start px-2 border-r border-slate-100 last:border-0">
+              <div class="font-heading text-4xl font-extrabold text-blue-600 tracking-tight mb-2.5">99,8%</div>
+              <div class="text-slate-900 font-bold text-sm mb-1.5 leading-snug">Keakuratan Perhitungan PPh 21</div>
+              <p class="text-xs text-slate-500 leading-relaxed">Mengacu pada formula PTKP & tarif progresif UU HPP No. 7/2021 terbaru.</p>
+            </div>
+            <div class="flex flex-col items-start px-2 border-r border-slate-100 last:border-0">
+              <div class="font-heading text-4xl font-extrabold text-blue-600 tracking-tight mb-2.5">72Juta+</div>
+              <div class="text-slate-900 font-bold text-sm mb-1.5 leading-snug">Wajib Pajak Terdaftar</div>
+              <p class="text-xs text-slate-500 leading-relaxed">Mendukung program transformasi digital perpajakan nasional DJP.</p>
+            </div>
+            <div class="flex flex-col items-start px-2 border-r border-slate-100 last:border-0">
+              <div class="font-heading text-4xl font-extrabold text-blue-600 tracking-tight mb-2.5">100%</div>
+              <div class="text-slate-900 font-bold text-sm mb-1.5 leading-snug">Privasi Terjaga</div>
+              <p class="text-xs text-slate-500 leading-relaxed">Data simulasi diproses lokal di browser Anda, tidak dikirim ke server luar.</p>
+            </div>
+            <div class="flex flex-col items-start px-2">
+              <div class="font-heading text-4xl font-extrabold text-blue-600 tracking-tight mb-2.5">5 Jenis</div>
+              <div class="text-slate-900 font-bold text-sm mb-1.5 leading-snug">Simulasi Pajak Tersedia</div>
+              <p class="text-xs text-slate-500 leading-relaxed">PPh 21, PPh 22, PPh 23, PPh 25/29, dan PPN — semua dalam satu portal.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAYANAN UNGGULAN -->
+        <div class="mb-10">
+          <h2 class="text-2xl font-extrabold font-heading text-slate-900 text-center mb-1.5">Layanan Unggulan KlikPajakku!</h2>
+          <p class="text-slate-500 text-center max-w-xl mx-auto text-sm mb-8">Semua kebutuhan perpajakan Anda dalam satu platform digital yang terintegrasi.</p>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col h-full hover:shadow-md transition-shadow duration-300 hover:border-blue-200">
+              <div class="flex flex-col gap-3.5 mb-4 text-blue-600">
+                <svg viewBox="0 0 24 24" fill="none" class="w-8 h-8" xmlns="http://www.w3.org/2000/svg"><path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V5H19V19ZM11.5 6H12.5V8.5H15V9.5H12.5V12H11.5V9.5H9V8.5H11.5V6ZM8 14H12V15H8V14ZM8 16.5H12V17.5H8V16.5Z" fill="currentColor"/></svg>
+                <h3 class="text-slate-900 font-extrabold text-base leading-tight">Simulasi PPh 21</h3>
+              </div>
+              <p class="text-slate-500 text-xs leading-relaxed">Hitung taksiran pajak penghasilan tahunan dengan formula progresif sesuai UU HPP, termasuk penghitungan PTKP dan PKP secara otomatis.</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col h-full hover:shadow-md transition-shadow duration-300 hover:border-amber-200">
+              <div class="flex flex-col gap-3.5 mb-4 text-amber-600">
+                <svg viewBox="0 0 24 24" fill="none" class="w-8 h-8" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z" fill="currentColor"/></svg>
+                <h3 class="text-slate-900 font-extrabold text-base leading-tight">Hitung PPh Badan</h3>
+              </div>
+              <p class="text-slate-500 text-xs leading-relaxed">Simulasikan kewajiban PPh Badan untuk UMKM dan perusahaan. Termasuk estimasi PPh 22, 23, dan 25/29 triwulan.</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col h-full hover:shadow-md transition-shadow duration-300 hover:border-emerald-200">
+              <div class="flex flex-col gap-3.5 mb-4 text-emerald-600">
+                <svg viewBox="0 0 24 24" fill="none" class="w-8 h-8" xmlns="http://www.w3.org/2000/svg"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l6 2.67v4.5c0 3.93-2.65 7.61-6 8.73-3.35-1.12-6-4.8-6-8.73V7.67L12 5zm-1 4v2H9v2h2v4h2v-4h2v-2h-2V9h-2z" fill="currentColor"/></svg>
+                <h3 class="text-slate-900 font-extrabold text-base leading-tight">Saran Pengisian Otomatis</h3>
+              </div>
+              <p class="text-slate-500 text-xs leading-relaxed">Sistem memberikan rekomendasi pengisian SPT berdasarkan profil penghasilan Anda, termasuk saran potongan dan pengurang pajak yang sah.</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col h-full hover:shadow-md transition-shadow duration-300 hover:border-purple-200">
+              <div class="flex flex-col gap-3.5 mb-4 text-purple-600">
+                <svg viewBox="0 0 24 24" fill="none" class="w-8 h-8" xmlns="http://www.w3.org/2000/svg"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z" fill="currentColor"/></svg>
+                <h3 class="text-slate-900 font-extrabold text-base leading-tight">Riwayat SPT Digital</h3>
+              </div>
+              <p class="text-slate-500 text-xs leading-relaxed">Pantau seluruh rekam jejak pelaporan dan setoran pajak Anda dalam satu dashboard. Lengkap dengan status, nomor bukti, dan histori tahun lalu.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANDUAN 4 LANGKAH -->
+        <div class="mb-10">
+          <h2 class="text-2xl font-extrabold font-heading text-slate-900 text-center mb-1.5">4 Langkah Lapor SPT Tahunan</h2>
+          <p class="text-slate-500 text-center max-w-xl mx-auto text-sm mb-8">Ikuti tahapan sederhana ini untuk menyelesaikan pelaporan pajak Anda.</p>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col items-start relative">
+              <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-extrabold font-heading text-sm mb-4">01</div>
+              <h4 class="font-extrabold text-slate-900 text-sm mb-1.5">Masuk Akun (Login)</h4>
+              <p class="text-slate-500 text-xs leading-relaxed">Login menggunakan NIK atau NPWP terdaftar Anda beserta kata sandi. Sistem akan otomatis memverifikasi identitas Anda.</p>
+            </div>
+            
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col items-start relative">
+              <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-extrabold font-heading text-sm mb-4">02</div>
+              <h4 class="font-extrabold text-slate-900 text-sm mb-1.5">Isi Data Penghasilan</h4>
+              <p class="text-slate-500 text-xs leading-relaxed">Masukkan data penghasilan, tanggungan keluarga, dan potongan yang berlaku. Sistem akan menghitung secara otomatis.</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col items-start relative">
+              <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-extrabold font-heading text-sm mb-4">03</div>
+              <h4 class="font-extrabold text-slate-900 text-sm mb-1.5">Kalkulasi & Saran Otomatis</h4>
+              <p class="text-slate-500 text-xs leading-relaxed">Lihat rincian perhitungan PPh terutang secara transparan beserta saran optimasi pajak yang legal dan sah.</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col items-start relative">
+              <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-extrabold font-heading text-sm mb-4">04</div>
+              <h4 class="font-extrabold text-slate-900 text-sm mb-1.5">Konfirmasi & Kirim SPT</h4>
+              <p class="text-slate-500 text-xs leading-relaxed">Tinjau ringkasan laporan, konfirmasi kebenaran data, dan simpan bukti pelaporan sebagai arsip digital Anda.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GLOSARIUM PERPAJAKAN -->
+        <div class="mb-10">
+          <h2 class="text-2xl font-extrabold font-heading text-slate-900 text-center mb-1.5">Glosarium Istilah Perpajakan</h2>
+          <p class="text-slate-500 text-center max-w-xl mx-auto text-sm mb-8">Pahami istilah-istilah penting dalam perpajakan Indonesia agar Anda lebih siap mengisi SPT.</p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+              <span class="inline-block bg-blue-100 text-blue-700 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded mb-3">PPh 21</span>
+              <h4 class="font-extrabold text-slate-900 text-base mb-1.5">Pajak Penghasilan Pasal 21</h4>
+              <p class="text-slate-500 text-xs leading-relaxed">Pajak atas gaji, upah, honorarium, tunjangan, dan pembayaran lain dari pekerjaan yang dilakukan oleh Wajib Pajak Orang Pribadi dalam negeri. Dipotong oleh pemberi kerja setiap bulan.</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+              <span class="inline-block bg-amber-100 text-amber-700 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded mb-3">PTKP</span>
+              <h4 class="font-extrabold text-slate-900 text-base mb-1.5">Penghasilan Tidak Kena Pajak</h4>
+              <p class="text-slate-500 text-xs leading-relaxed">Batas penghasilan yang dibebaskan dari PPh 21. Nilai PTKP 2024: <strong>Rp 54.000.000/tahun</strong> (TK/0). Bertambah Rp 4,5 juta per tanggungan maksimal 3 orang.</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+              <span class="inline-block bg-emerald-100 text-emerald-700 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded mb-3">PKP</span>
+              <h4 class="font-extrabold text-slate-900 text-base mb-1.5">Penghasilan Kena Pajak</h4>
+              <p class="text-slate-500 text-xs leading-relaxed">Dasar pengenaan pajak = Penghasilan Neto dikurangi PTKP. Nilai PKP inilah yang dikenai tarif progresif 5% hingga 35% sesuai UU HPP No. 7 Tahun 2021.</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+              <span class="inline-block bg-purple-100 text-purple-700 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded mb-3">NPWP</span>
+              <h4 class="font-extrabold text-slate-900 text-base mb-1.5">Nomor Pokok Wajib Pajak</h4>
+              <p class="text-slate-500 text-xs leading-relaxed">Nomor identitas wajib pajak yang diterbitkan DJP. Format lama 15 digit, format baru menggunakan NIK 16 digit sesuai pembaruan Coretax 2025.</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+              <span class="inline-block bg-red-100 text-red-700 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded mb-3">SPT</span>
+              <h4 class="font-extrabold text-slate-900 text-base mb-1.5">Surat Pemberitahuan Tahunan</h4>
+              <p class="text-slate-500 text-xs leading-relaxed">Laporan yang wajib disampaikan WP kepada DJP setiap tahun, mencakup data penghasilan, harta, utang, dan pajak terutang. Batas waktu: 31 Maret untuk OP, 30 April untuk Badan.</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+              <span class="inline-block bg-slate-100 text-slate-700 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded mb-3">UU HPP</span>
+              <h4 class="font-extrabold text-slate-900 text-base mb-1.5">UU Harmonisasi Peraturan Pajak</h4>
+              <p class="text-slate-500 text-xs leading-relaxed">UU No. 7 Tahun 2021 yang memperbarui tarif PPh OP menjadi 5 lapisan (5%, 15%, 25%, 30%, 35%) dan menambah lapisan 35% untuk PKP di atas Rp 5 miliar.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA BAWAH -->
+        <div class="bg-gradient-to-r from-blue-700 to-blue-900 text-white p-8 rounded-2xl flex flex-wrap justify-between items-center gap-6 mb-4">
+          <div>
+            <h3 class="text-xl font-extrabold font-heading mb-2">Siap melaporkan pajak Anda?</h3>
+            <p class="text-blue-200 text-sm">Login sekarang dan mulai simulasi SPT Tahunan Anda secara gratis.</p>
+          </div>
+          <button id="cta-login-btn" class="bg-[#f4c34a] hover:bg-[#e2b33a] text-slate-900 text-sm font-extrabold px-6 py-3.5 rounded-xl flex items-center gap-2 active:scale-98 transition shadow trigger-auth-modal-btn">
+            <span>Masuk / Daftar Sekarang</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: HITUNG & LAPOR ==================== -->
+      <section id="tab-hitung" class="tab-section protected-tab relative">
+        <!-- LOCK OVERLAY -->
+        <div class="absolute inset-0 z-10 bg-slate-50/70 backdrop-blur-md rounded-2xl flex items-center justify-center p-4" id="overlay-hitung" style="display: none;">
+          <div class="bg-white border border-slate-200 p-8 sm:p-12 rounded-2xl shadow-lg max-w-md w-full text-center flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mb-6">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-heading font-extrabold text-slate-900 mb-2">Fitur Kalkulator Pajak</h3>
+            <p class="text-slate-500 text-sm mb-6 leading-relaxed">Silakan masuk akun terlebih dahulu untuk menggunakan kalkulator dan pelaporan SPT.</p>
+            <button class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold px-6 py-3.5 rounded-xl transition shadow active:scale-98 trigger-auth-modal-btn">Masuk Akun Sekarang</button>
+          </div>
+        </div>
+
+        <div class="border-b border-slate-200 pb-4 mb-6 flex flex-wrap justify-between items-end gap-4">
+          <div>
+            <h1 class="text-2xl font-extrabold font-heading text-slate-950 mb-1">Hitung &amp; Lapor SPT Tahunan</h1>
+            <p class="text-slate-500 text-sm">Simulasikan perhitungan pajak Anda secara real berdasarkan peraturan perpajakan Indonesia yang berlaku.</p>
+          </div>
+          <button id="autofill-demo-btn" class="flex items-center gap-2 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 text-sm font-extrabold px-4 py-2.5 rounded-xl transition active:scale-95 flex-shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z" fill="currentColor"/></svg>
+            <span>✨ Isi Contoh Otomatis</span>
+          </button>
+        </div>
+
+        <!-- DEMO SCENARIO BANNER -->
+        <div id="demo-scenario-banner" class="hidden mb-6 bg-gradient-to-r from-amber-50 to-yellow-50 border border-amber-200 rounded-xl p-4">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 bg-amber-100 rounded-lg flex items-center justify-center flex-shrink-0 text-amber-700">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-amber-900 mb-1">✨ Mode Demo — Data Contoh Telah Diisi Otomatis</p>
+              <p class="text-xs text-amber-700 leading-relaxed">Skenario: <strong>Budi Utomo</strong>, karyawan swasta, gaji Rp 8.000.000/bulan, status K/1 (kawin, 1 tanggungan). Klik <strong>Selanjutnya</strong> di setiap langkah untuk meneruskan simulasi.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alert Saran Otomatis -->
+        <div id="saran-pajak-panel" class="hidden mb-6 bg-blue-50 border border-blue-200 rounded-xl p-5">
+          <div class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"/></svg>
+            <div>
+              <p class="text-sm font-bold text-blue-900 mb-1">💡 Saran Pengisian SPT Otomatis</p>
+              <ul id="saran-pajak-list" class="text-xs text-blue-700 space-y-1 leading-relaxed list-disc list-inside"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Step Progress Tracker (5 steps) -->
+        <div class="bg-white border border-slate-200 px-4 sm:px-6 py-4 rounded-2xl shadow-sm flex items-center justify-between mb-8" aria-hidden="true">
+          <div class="flex items-center gap-2 text-slate-400 tracker-step active" id="track-step-1">
+            <div class="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 text-slate-500 flex items-center justify-center font-extrabold font-heading text-sm step-number">1</div>
+            <div class="text-xs font-bold step-label hidden sm:block">Identitas</div>
+          </div>
+          <div class="flex-grow h-[3px] bg-slate-200 mx-2 rounded tracker-line"></div>
+          <div class="flex items-center gap-2 text-slate-400 tracker-step" id="track-step-2">
+            <div class="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 text-slate-500 flex items-center justify-center font-extrabold font-heading text-sm step-number">2</div>
+            <div class="text-xs font-bold step-label hidden sm:block">Penghasilan</div>
+          </div>
+          <div class="flex-grow h-[3px] bg-slate-200 mx-2 rounded tracker-line"></div>
+          <div class="flex items-center gap-2 text-slate-400 tracker-step" id="track-step-3">
+            <div class="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 text-slate-500 flex items-center justify-center font-extrabold font-heading text-sm step-number">3</div>
+            <div class="text-xs font-bold step-label hidden sm:block">Hitung PKP</div>
+          </div>
+          <div class="flex-grow h-[3px] bg-slate-200 mx-2 rounded tracker-line"></div>
+          <div class="flex items-center gap-2 text-slate-400 tracker-step" id="track-step-4">
+            <div class="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 text-slate-500 flex items-center justify-center font-extrabold font-heading text-sm step-number">4</div>
+            <div class="text-xs font-bold step-label hidden sm:block">Konfirmasi</div>
+          </div>
+          <div class="flex-grow h-[3px] bg-slate-200 mx-2 rounded tracker-line"></div>
+          <div class="flex items-center gap-2 text-slate-400 tracker-step" id="track-step-5">
+            <div class="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 text-slate-500 flex items-center justify-center font-extrabold font-heading text-sm step-number">5</div>
+            <div class="text-xs font-bold step-label hidden sm:block">Pembayaran</div>
+          </div>
+        </div>
+
+        <!-- Wizard Form -->
+        <div class="bg-white border border-slate-200 p-6 md:p-10 rounded-2xl shadow-sm mb-8">
+          <form id="tax-form" onsubmit="event.preventDefault();">
+            
+            <!-- LANGKAH 1: IDENTITAS WAJIB PAJAK -->
+            <div class="wizard-step-content active" id="step-content-1">
+              <h2 class="text-xl font-heading font-extrabold text-slate-900 mb-2">Langkah 1: Identitas Wajib Pajak</h2>
+              <p class="text-slate-500 text-sm mb-6">Data identitas diisi otomatis berdasarkan akun login Anda.</p>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-3xl">
+                <div>
+                  <label for="input-npwp" class="block text-sm font-bold text-slate-900 mb-1">NPWP / NIK <span class="text-red-500">*</span></label>
+                  <div class="text-xs text-slate-500 mb-2">15 digit NPWP atau 16 digit NIK (format Coretax 2025)</div>
+                  <div class="relative flex items-center">
+                    <input type="text" id="input-npwp" name="npwp" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-3 text-base font-bold text-slate-900 tracking-wider h-[52px] focus:outline-none focus:border-blue-500" maxlength="16" placeholder="15 atau 16 digit identitas" required inputmode="numeric" autocomplete="off">
+                    <span class="absolute right-4 text-xl font-extrabold pointer-events-none input-status-indicator" id="npwp-status-ind"></span>
+                  </div>
+                  <div class="text-xs font-bold text-red-500 mt-2 min-h-[1.5rem]" id="npwp-error-msg" aria-live="polite"></div>
+                </div>
+
+                <div>
+                  <label for="input-nama" class="block text-sm font-bold text-slate-900 mb-1">Nama Lengkap Wajib Pajak</label>
+                  <div class="text-xs text-slate-500 mb-2">Sesuai data KTP/identitas resmi</div>
+                  <input type="text" id="input-nama" name="nama" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-3 text-base font-semibold text-slate-900 h-[52px] focus:outline-none focus:border-blue-500" placeholder="Nama sesuai KTP" autocomplete="off">
+                </div>
+
+                <div>
+                  <label for="input-tahun-pajak" class="block text-sm font-bold text-slate-900 mb-1">Tahun Pajak <span class="text-red-500">*</span></label>
+                  <select id="input-tahun-pajak" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-3 text-sm font-semibold text-slate-800 h-[52px] focus:outline-none focus:border-blue-500">
+                    <option value="2025">2025 (SPT Tahunan 2025)</option>
+                    <option value="2024">2024 (SPT Tahunan 2024)</option>
+                    <option value="2023">2023 (SPT Tahunan 2023)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="input-status-wp" class="block text-sm font-bold text-slate-900 mb-1">Status Wajib Pajak <span class="text-red-500">*</span></label>
+                  <select id="input-status-wp" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-3 text-sm font-semibold text-slate-800 h-[52px] focus:outline-none focus:border-blue-500">
+                    <option value="OP">Orang Pribadi (OP)</option>
+                    <option value="Badan">Badan / Perusahaan</option>
+                    <option value="UMKM">UMKM (PP 23/2018)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- LANGKAH 2: DATA PENGHASILAN -->
+            <div class="wizard-step-content" id="step-content-2">
+              <h2 class="text-xl font-heading font-extrabold text-slate-900 mb-2">Langkah 2: Data Penghasilan &amp; Status PTKP</h2>
+              <p class="text-slate-500 text-sm mb-6">Masukkan data penghasilan dan status keluarga untuk menentukan PTKP yang berlaku.</p>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-3xl">
+                <div>
+                  <label for="input-income" class="block text-sm font-bold text-slate-900 mb-1">Penghasilan Bruto Per Bulan <span class="text-red-500">*</span></label>
+                  <div class="text-xs text-slate-500 mb-2">Gaji pokok + tunjangan sebelum dipotong</div>
+                  <div class="relative flex items-center">
+                    <span class="text-sm font-extrabold px-3 border border-slate-300 border-r-0 bg-slate-100 text-slate-700 h-[52px] flex items-center rounded-l-lg flex-shrink-0">Rp</span>
+                    <input type="text" id="input-income" name="income" class="w-full bg-white border border-slate-300 rounded-r-lg px-4 py-3 text-base font-bold text-slate-900 h-[52px] focus:outline-none focus:border-blue-500" placeholder="Contoh: 10000000" required inputmode="numeric" autocomplete="off">
+                  </div>
+                  <div class="text-sm font-bold text-amber-600 mt-2" id="formatted-income-hint"></div>
+                  <div class="text-xs font-bold text-red-500 mt-1 min-h-[1.5rem]" id="income-error-msg" aria-live="polite"></div>
+                </div>
+
+                <div>
+                  <label for="input-income-lain" class="block text-sm font-bold text-slate-900 mb-1">Penghasilan Lain Per Bulan</label>
+                  <div class="text-xs text-slate-500 mb-2">Freelance, bisnis, sewa properti, dll.</div>
+                  <div class="relative flex items-center">
+                    <span class="text-sm font-extrabold px-3 border border-slate-300 border-r-0 bg-slate-100 text-slate-700 h-[52px] flex items-center rounded-l-lg flex-shrink-0">Rp</span>
+                    <input type="text" id="input-income-lain" name="income_lain" class="w-full bg-white border border-slate-300 rounded-r-lg px-4 py-3 text-base font-bold text-slate-900 h-[52px] focus:outline-none focus:border-blue-500" placeholder="0" inputmode="numeric" autocomplete="off">
+                  </div>
+                </div>
+
+                <div>
+                  <label for="input-status-kawin" class="block text-sm font-bold text-slate-900 mb-1">Status Perkawinan (PTKP) <span class="text-red-500">*</span></label>
+                  <select id="input-status-kawin" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-3 text-sm font-semibold text-slate-800 h-[52px] focus:outline-none focus:border-blue-500">
+                    <option value="TK0">TK/0 — Tidak Kawin, 0 Tanggungan (Rp 54 jt)</option>
+                    <option value="TK1">TK/1 — Tidak Kawin, 1 Tanggungan (Rp 58,5 jt)</option>
+                    <option value="TK2">TK/2 — Tidak Kawin, 2 Tanggungan (Rp 63 jt)</option>
+                    <option value="TK3">TK/3 — Tidak Kawin, 3 Tanggungan (Rp 67,5 jt)</option>
+                    <option value="K0">K/0 — Kawin, 0 Tanggungan (Rp 58,5 jt)</option>
+                    <option value="K1">K/1 — Kawin, 1 Tanggungan (Rp 63 jt)</option>
+                    <option value="K2">K/2 — Kawin, 2 Tanggungan (Rp 67,5 jt)</option>
+                    <option value="K3">K/3 — Kawin, 3 Tanggungan (Rp 72 jt)</option>
+                    <option value="KI0">K/I/0 — Kawin, Istri Berpenghasilan, 0 Tanggungan (Rp 112,5 jt)</option>
+                    <option value="KI1">K/I/1 — Kawin, Istri Berpenghasilan, 1 Tanggungan (Rp 117 jt)</option>
+                    <option value="KI2">K/I/2 — Kawin, Istri Berpenghasilan, 2 Tanggungan (Rp 121,5 jt)</option>
+                    <option value="KI3">K/I/3 — Kawin, Istri Berpenghasilan, 3 Tanggungan (Rp 126 jt)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="input-pph-dipotong" class="block text-sm font-bold text-slate-900 mb-1">PPh 21 Telah Dipotong Pemberi Kerja</label>
+                  <div class="text-xs text-slate-500 mb-2">Total pajak yang sudah dipotong sepanjang tahun (lihat slip gaji / bukti potong 1721-A1)</div>
+                  <div class="relative flex items-center">
+                    <span class="text-sm font-extrabold px-3 border border-slate-300 border-r-0 bg-slate-100 text-slate-700 h-[52px] flex items-center rounded-l-lg flex-shrink-0">Rp</span>
+                    <input type="text" id="input-pph-dipotong" name="pph_dipotong" class="w-full bg-white border border-slate-300 rounded-r-lg px-4 py-3 text-base font-bold text-slate-900 h-[52px] focus:outline-none focus:border-blue-500" placeholder="0" inputmode="numeric" autocomplete="off">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- LANGKAH 3: POTONGAN & KALKULASI -->
+            <div class="wizard-step-content" id="step-content-3">
+              <h2 class="text-xl font-heading font-extrabold text-slate-900 mb-2">Langkah 3: Potongan, Kredit, &amp; Hasil Kalkulasi</h2>
+              <p class="text-slate-500 text-sm mb-6">Masukkan potongan yang dapat mengurangi pajak, lalu klik Hitung untuk melihat rincian.</p>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-3xl mb-6">
+                <div>
+                  <label for="input-biaya-jabatan-custom" class="block text-sm font-bold text-slate-900 mb-1">Biaya Jabatan / Pensiun</label>
+                  <div class="text-xs text-slate-500 mb-2">5% dari penghasilan bruto, max Rp 500.000/bulan (dihitung otomatis)</div>
+                  <div class="bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 h-[52px] flex items-center">
+                    <span class="text-sm font-bold text-slate-700" id="biaya-jabatan-display">Akan dihitung otomatis</span>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="input-iuran-pensiun" class="block text-sm font-bold text-slate-900 mb-1">Iuran Pensiun / BPJS Ketenagakerjaan</label>
+                  <div class="text-xs text-slate-500 mb-2">Iuran pensiun yang dipotong dari gaji (max 2% dari penghasilan)</div>
+                  <div class="relative flex items-center">
+                    <span class="text-sm font-extrabold px-3 border border-slate-300 border-r-0 bg-slate-100 text-slate-700 h-[52px] flex items-center rounded-l-lg flex-shrink-0">Rp</span>
+                    <input type="text" id="input-iuran-pensiun" name="iuran_pensiun" class="w-full bg-white border border-slate-300 rounded-r-lg px-4 py-3 text-base font-bold text-slate-900 h-[52px] focus:outline-none focus:border-blue-500" placeholder="0" inputmode="numeric" autocomplete="off">
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-6">
+                <button type="button" id="calc-btn" class="bg-blue-700 hover:bg-blue-800 text-white text-base font-extrabold px-6 py-3.5 rounded-xl flex items-center gap-2 transition active:scale-95">
+                  <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5 flex-shrink-0" xmlns="http://www.w3.org/2000/svg"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 6h4v2H7V6zm0 4h4v2H7v-2zm0 4h4v2H7v-2zm6-8h4v8h-4V6zm0 10h4v2h-4v-2z" fill="currentColor"/></svg>
+                  <span>Hitung Pajak Sekarang</span>
+                </button>
+              </div>
+
+              <!-- Hasil Kalkulasi -->
+              <div class="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden shadow-sm" id="calc-result-panel" style="display: none;">
+                <div class="bg-[#0f172a] text-white px-6 py-3.5 flex items-center gap-2">
+                  <svg class="w-4 h-4 text-[#f4c34a]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3Z" stroke="currentColor" stroke-width="2"/></svg>
+                  <h3 class="text-sm font-bold">Rincian Perhitungan Pajak Simulasi</h3>
+                </div>
+                <div class="p-6">
+                  <div class="space-y-3 mb-4">
+                    <div class="flex justify-between items-center gap-2 text-sm">
+                      <span class="text-slate-500">Penghasilan Bruto Setahun:</span>
+                      <strong class="text-slate-800 font-extrabold" id="res-gross-income">Rp 0</strong>
+                    </div>
+                    <div class="flex justify-between items-center gap-2 text-sm">
+                      <span class="text-slate-500">Biaya Jabatan (5%, maks Rp6 jt/th):</span>
+                      <strong class="text-slate-600 font-bold" id="res-biaya-jabatan">Rp 0</strong>
+                    </div>
+                    <div class="flex justify-between items-center gap-2 text-sm">
+                      <span class="text-slate-500">Iuran Pensiun/BPJS Setahun:</span>
+                      <strong class="text-slate-600 font-bold" id="res-iuran-pensiun">Rp 0</strong>
+                    </div>
+                    <div class="flex justify-between items-center gap-2 text-sm border-t border-slate-200 pt-3">
+                      <span class="text-slate-700 font-semibold">Penghasilan Neto Setahun:</span>
+                      <strong class="text-slate-800 font-extrabold" id="res-annual-income">Rp 0</strong>
+                    </div>
+                    <div class="flex justify-between items-center gap-2 text-sm">
+                      <span class="text-slate-500">PTKP (sesuai status WP):</span>
+                      <strong class="text-slate-500 font-bold" id="res-ptkp">Rp 54.000.000</strong>
+                    </div>
+                    <div class="flex justify-between items-center gap-2 text-sm border-t border-slate-200 pt-3">
+                      <span class="text-slate-700 font-semibold">Penghasilan Kena Pajak (PKP):</span>
+                      <strong class="text-slate-900 font-extrabold" id="res-pkp">Rp 0</strong>
+                    </div>
+                  </div>
+
+                  <!-- Rincian lapisan tarif -->
+                  <div class="bg-white border border-slate-200 rounded-lg p-4 mb-4 text-xs" id="res-tarif-detail">
+                    <p class="font-bold text-slate-700 mb-2">Rincian Lapisan Tarif PPh 21 (Progresif):</p>
+                    <div id="res-tarif-breakdown" class="space-y-1 text-slate-600"></div>
+                  </div>
+
+                  <hr class="border-dashed border-slate-300 my-4">
+                  
+                  <div class="flex justify-between items-center flex-wrap gap-2 p-4 border border-amber-200 bg-amber-50 rounded-lg">
+                    <span class="text-slate-900 font-bold text-sm">PPh 21 Terutang Setahun:</span>
+                    <strong class="text-xl font-extrabold text-amber-700" id="res-tax-due">Rp 0</strong>
+                  </div>
+                  
+                  <div class="flex justify-between items-center gap-2 mt-3 p-4 border border-slate-200 bg-slate-100 rounded-lg text-sm">
+                    <span class="text-slate-600 font-semibold">PPh 21 Telah Dipotong Pemberi Kerja:</span>
+                    <strong class="text-slate-700 font-extrabold" id="res-pph-dipotong">Rp 0</strong>
+                  </div>
+                  
+                  <div id="res-kurang-bayar-wrapper" class="flex justify-between items-center gap-2 mt-2 p-4 border rounded-lg text-sm">
+                    <span class="font-bold" id="res-kurang-bayar-label">PPh Kurang / Lebih Bayar:</span>
+                    <strong class="text-lg font-extrabold" id="res-kurang-bayar">Rp 0</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- LANGKAH 4: KONFIRMASI -->
+            <div class="wizard-step-content" id="step-content-4">
+              <h2 class="text-xl font-heading font-extrabold text-slate-900 mb-2">Langkah 4: Validasi &amp; Pelaporan SPT</h2>
+              <p class="text-slate-500 text-sm mb-6">Tinjau ringkasan data Anda. Jika sudah benar, klik tombol Kirim SPT di bawah ini.</p>
+
+              <div class="bg-slate-50 border border-slate-200 p-6 rounded-xl max-w-2xl mb-6">
+                <h3 class="text-sm font-extrabold text-slate-900 mb-4 uppercase tracking-wider">Ringkasan SPT Tahunan</h3>
+                <div class="space-y-3 text-sm">
+                  <div class="flex justify-between py-2 border-b border-slate-200">
+                    <span class="text-slate-500 font-semibold">NPWP / NIK:</span>
+                    <strong class="text-slate-900 font-extrabold" id="rev-npwp">-</strong>
+                  </div>
+                  <div class="flex justify-between py-2 border-b border-slate-200">
+                    <span class="text-slate-500 font-semibold">Nama WP:</span>
+                    <strong class="text-slate-900 font-extrabold" id="rev-nama">-</strong>
+                  </div>
+                  <div class="flex justify-between py-2 border-b border-slate-200">
+                    <span class="text-slate-500 font-semibold">Status PTKP:</span>
+                    <strong class="text-slate-900 font-extrabold" id="rev-status-ptkp">-</strong>
+                  </div>
+                  <div class="flex justify-between py-2 border-b border-slate-200">
+                    <span class="text-slate-500 font-semibold">Penghasilan Bruto/Bulan:</span>
+                    <strong class="text-slate-900 font-extrabold" id="rev-income">-</strong>
+                  </div>
+                  <div class="flex justify-between py-2 border-b border-slate-200">
+                    <span class="text-slate-500 font-semibold">PKP (Penghasilan Kena Pajak):</span>
+                    <strong class="text-slate-900 font-extrabold" id="rev-pkp">-</strong>
+                  </div>
+                  <div class="flex justify-between py-2">
+                    <span class="text-amber-700 font-extrabold">PPh 21 Terutang Setahun:</span>
+                    <strong class="text-amber-700 font-black" id="rev-tax">-</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <button type="button" id="go-to-payment-btn" class="bg-blue-600 hover:bg-blue-700 text-white text-base font-extrabold px-6 py-3.5 rounded-xl flex items-center gap-2 active:scale-95 shadow">
+                  <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5 flex-shrink-0" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z" fill="currentColor"/></svg>
+                  <span>Lanjut ke Pembayaran</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- LANGKAH 5: METODE PEMBAYARAN -->
+            <div class="wizard-step-content" id="step-content-5">
+              <h2 class="text-xl font-heading font-extrabold text-slate-900 mb-1">Langkah 5: Pilih Metode Pembayaran</h2>
+              <p class="text-slate-500 text-sm mb-6">Pilih metode pembayaran untuk melunasi kewajiban pajak Anda. Semua metode aman dan terverifikasi DJP.</p>
+
+              <!-- Tagihan Ringkas -->
+              <div id="payment-tagihan-summary" class="bg-gradient-to-r from-[#0f172a] to-[#1e293b] text-white p-5 rounded-2xl mb-6">
+                <div class="flex justify-between items-center flex-wrap gap-3">
+                  <div>
+                    <p class="text-slate-400 text-xs font-semibold mb-1">Total PPh Kurang Bayar (Kode Billing)</p>
+                    <p class="font-heading text-2xl font-extrabold text-[#f4c34a]" id="pay-amount-display">Rp 0</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-slate-400 text-xs font-semibold mb-1">Batas Setor</p>
+                    <p class="text-white font-bold text-sm">31 Maret 2026</p>
+                  </div>
+                </div>
+                <div id="pay-nihil-notice" class="hidden mt-3 bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-semibold px-3 py-2 rounded-lg">
+                  ✅ Pajak Anda NIHIL / Lebih Bayar — Tidak ada pembayaran yang perlu dilakukan. Lanjutkan untuk mengirim laporan SPT.
+                </div>
+              </div>
+
+              <!-- TAB KATEGORI PEMBAYARAN -->
+              <div class="flex gap-2 mb-5 overflow-x-auto pb-1">
+                <button class="pay-cat-btn active flex-shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold border-2 border-blue-600 bg-blue-50 text-blue-700 transition" data-cat="bank-umum">🏦 Bank Umum</button>
+                <button class="pay-cat-btn flex-shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold border-2 border-slate-200 text-slate-600 hover:border-blue-300 hover:text-blue-600 transition" data-cat="bank-digital">📱 Bank Digital</button>
+                <button class="pay-cat-btn flex-shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold border-2 border-slate-200 text-slate-600 hover:border-blue-300 hover:text-blue-600 transition" data-cat="ewallet">💳 E-Wallet &amp; QRIS</button>
+                <button class="pay-cat-btn flex-shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold border-2 border-slate-200 text-slate-600 hover:border-blue-300 hover:text-blue-600 transition" data-cat="kantor">🏛️ Kantor Pos &amp; Teller</button>
+              </div>
+
+              <!-- BANK UMUM -->
+              <div class="pay-cat-content active" id="pay-cat-bank-umum">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="bca" class="sr-only">
+                    <div class="w-12 h-8 bg-blue-600 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[10px] tracking-widest">BCA</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">Bank BCA</span>
+                    <span class="text-[10px] text-slate-400 text-center">ATM / m-BCA / KlikBCA</span>
+                  </label>
+
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="mandiri" class="sr-only">
+                    <div class="w-12 h-8 bg-yellow-500 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[10px] tracking-widest">MNDRI</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">Bank Mandiri</span>
+                    <span class="text-[10px] text-slate-400 text-center">ATM / Livin / Internet Banking</span>
+                  </label>
+
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="bni" class="sr-only">
+                    <div class="w-12 h-8 bg-orange-500 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[10px] tracking-widest">BNI</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">Bank BNI</span>
+                    <span class="text-[10px] text-slate-400 text-center">ATM / BNI Mobile</span>
+                  </label>
+
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="bri" class="sr-only">
+                    <div class="w-12 h-8 bg-blue-800 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[10px] tracking-widest">BRI</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">Bank BRI</span>
+                    <span class="text-[10px] text-slate-400 text-center">ATM / BRImo</span>
+                  </label>
+
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="bsi" class="sr-only">
+                    <div class="w-12 h-8 bg-teal-600 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[10px] tracking-widest">BSI</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">Bank Syariah Indonesia</span>
+                    <span class="text-[10px] text-slate-400 text-center">ATM / BSI Mobile</span>
+                  </label>
+
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="cimb" class="sr-only">
+                    <div class="w-12 h-8 bg-red-600 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[10px] tracking-widest">CIMB</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">CIMB Niaga</span>
+                    <span class="text-[10px] text-slate-400 text-center">ATM / OCTO Mobile</span>
+                  </label>
+                </div>
+                <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl text-xs text-blue-800 leading-relaxed">
+                  <strong>📋 Cara Bayar via ATM / Internet Banking:</strong><br>
+                  Pilih menu <em>Pajak / MPN / Penerimaan Negara</em> → Masukkan <strong>Kode Billing 15 digit</strong> dari DJP → Masukkan jumlah sesuai tagihan → Konfirmasi.
+                </div>
+              </div>
+
+              <!-- BANK DIGITAL -->
+              <div class="pay-cat-content hidden" id="pay-cat-bank-digital">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="jenius" class="sr-only">
+                    <div class="w-12 h-8 bg-slate-800 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[10px] tracking-widest">JENIUS</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">Jenius (BTPN)</span>
+                    <span class="text-[10px] text-slate-400 text-center">Aplikasi Jenius</span>
+                  </label>
+
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="digibank" class="sr-only">
+                    <div class="w-12 h-8 bg-red-700 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[10px] tracking-widest">DBS</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">digibank DBS</span>
+                    <span class="text-[10px] text-slate-400 text-center">Aplikasi digibank</span>
+                  </label>
+
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="seabank" class="sr-only">
+                    <div class="w-12 h-8 bg-orange-500 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[10px] tracking-widest">SEA</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">SeaBank</span>
+                    <span class="text-[10px] text-slate-400 text-center">Aplikasi SeaBank</span>
+                  </label>
+
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="allo" class="sr-only">
+                    <div class="w-12 h-8 bg-blue-500 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[10px] tracking-widest">ALLO</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">Allo Bank</span>
+                    <span class="text-[10px] text-slate-400 text-center">Aplikasi Allo Bank</span>
+                  </label>
+
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="neo" class="sr-only">
+                    <div class="w-12 h-8 bg-purple-600 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[10px] tracking-widest">NEO</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">Bank Neo Commerce</span>
+                    <span class="text-[10px] text-slate-400 text-center">Aplikasi neobank</span>
+                  </label>
+
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="jago" class="sr-only">
+                    <div class="w-12 h-8 bg-emerald-600 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[10px] tracking-widest">JAGO</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">Bank Jago</span>
+                    <span class="text-[10px] text-slate-400 text-center">Aplikasi Jago</span>
+                  </label>
+                </div>
+                <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl text-xs text-blue-800 leading-relaxed">
+                  <strong>📱 Cara Bayar via Bank Digital:</strong><br>
+                  Buka aplikasi bank digital pilihan Anda → Pilih menu <em>Bayar / Pembayaran / Pajak</em> → Pilih <em>Penerimaan Negara / MPN G3</em> → Input Kode Billing dan nominal.
+                </div>
+              </div>
+
+              <!-- E-WALLET & QRIS -->
+              <div class="pay-cat-content hidden" id="pay-cat-ewallet">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="qris" class="sr-only">
+                    <div class="w-12 h-8 bg-gradient-to-r from-red-500 to-blue-500 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[9px] tracking-widest">QRIS</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">QRIS (Semua Dompet)</span>
+                    <span class="text-[10px] text-slate-400 text-center">Scan QR dari DJP</span>
+                  </label>
+
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="gopay" class="sr-only">
+                    <div class="w-12 h-8 bg-teal-500 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[10px] tracking-widest">GOPAY</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">GoPay (Gojek)</span>
+                    <span class="text-[10px] text-slate-400 text-center">Bayar via QRIS/GoPay</span>
+                  </label>
+
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="ovo" class="sr-only">
+                    <div class="w-12 h-8 bg-purple-700 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[10px] tracking-widest">OVO</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">OVO</span>
+                    <span class="text-[10px] text-slate-400 text-center">Bayar via QRIS/OVO</span>
+                  </label>
+
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="dana" class="sr-only">
+                    <div class="w-12 h-8 bg-blue-500 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[10px] tracking-widest">DANA</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">DANA</span>
+                    <span class="text-[10px] text-slate-400 text-center">Bayar via QRIS/DANA</span>
+                  </label>
+
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="spay" class="sr-only">
+                    <div class="w-12 h-8 bg-orange-600 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[9px] tracking-widest">SPAY</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">ShopeePay</span>
+                    <span class="text-[10px] text-slate-400 text-center">Bayar via QRIS/SPay</span>
+                  </label>
+
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="linkaja" class="sr-only">
+                    <div class="w-12 h-8 bg-red-600 rounded-md flex items-center justify-center flex-shrink-0">
+                      <span class="text-white font-extrabold text-[9px] tracking-widest">LINKAJA</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 text-center">LinkAja</span>
+                    <span class="text-[10px] text-slate-400 text-center">Bayar via QRIS/LinkAja</span>
+                  </label>
+                </div>
+                <!-- QRIS Mock Preview -->
+                <div id="qris-preview-box" class="hidden mb-4 bg-white border-2 border-dashed border-slate-200 rounded-2xl p-6 text-center">
+                  <p class="text-xs font-bold text-slate-700 mb-3">Kode QR Pembayaran Pajak (Simulasi)</p>
+                  <div class="w-40 h-40 mx-auto bg-slate-100 border border-slate-200 rounded-xl flex items-center justify-center mb-3">
+                    <svg class="w-32 h-32 text-slate-700" viewBox="0 0 100 100" fill="currentColor">
+                      <rect x="10" y="10" width="30" height="30" rx="3"/><rect x="60" y="10" width="30" height="30" rx="3"/>
+                      <rect x="10" y="60" width="30" height="30" rx="3"/>
+                      <rect x="15" y="15" width="20" height="20" rx="2" fill="white"/>
+                      <rect x="65" y="15" width="20" height="20" rx="2" fill="white"/>
+                      <rect x="15" y="65" width="20" height="20" rx="2" fill="white"/>
+                      <rect x="45" y="45" width="10" height="10" rx="1"/><rect x="60" y="45" width="10" height="10" rx="1"/>
+                      <rect x="75" y="45" width="10" height="10" rx="1"/><rect x="45" y="60" width="10" height="10" rx="1"/>
+                      <rect x="60" y="60" width="10" height="10" rx="1"/><rect x="75" y="75" width="10" height="10" rx="1"/>
+                      <rect x="45" y="75" width="10" height="10" rx="1"/>
+                    </svg>
+                  </div>
+                  <p class="text-xs text-slate-500 mb-1">Kode Billing: <strong class="font-mono tracking-wider" id="qris-billing-code">-</strong></p>
+                  <p class="text-xs text-slate-400">Scan dengan aplikasi dompet digital Anda</p>
+                </div>
+                <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl text-xs text-blue-800 leading-relaxed">
+                  <strong>📱 Cara Bayar via QRIS &amp; E-Wallet:</strong><br>
+                  Buka dompet digital → Pilih <em>Scan QR / Bayar</em> → Scan QR dari DJP Online → Konfirmasi nominal pembayaran. Berlaku untuk GoPay, OVO, Dana, ShopeePay, dan semua aplikasi QRIS.
+                </div>
+              </div>
+
+              <!-- KANTOR POS & TELLER -->
+              <div class="pay-cat-content hidden" id="pay-cat-kantor">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-start gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="kantor-pos" class="sr-only">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 bg-red-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z" fill="currentColor"/></svg>
+                      </div>
+                      <div>
+                        <span class="text-sm font-bold text-slate-900 block">Kantor Pos Indonesia</span>
+                        <span class="text-xs text-slate-400">Teller langsung / Wesel Pos</span>
+                      </div>
+                    </div>
+                  </label>
+
+                  <label class="pay-method-card cursor-pointer border-2 border-slate-200 rounded-xl p-4 flex flex-col items-start gap-2 hover:border-blue-300 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                    <input type="radio" name="payment-method" value="teller-bank" class="sr-only">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none"><path d="M11.5 2L2 7v2h19V7L11.5 2zM4 11v7H2v2h20v-2h-2v-7h-2v7h-4v-7h-2v7H8v-7H4z" fill="currentColor"/></svg>
+                      </div>
+                      <div>
+                        <span class="text-sm font-bold text-slate-900 block">Teller Bank Persepsi</span>
+                        <span class="text-xs text-slate-400">BCA, BNI, BRI, Mandiri, dll.</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl text-xs text-amber-800 leading-relaxed">
+                  <strong>🏛️ Cara Bayar via Kantor / Teller:</strong><br>
+                  Datang ke kantor pos atau teller bank terdekat → Tunjukkan <strong>Kode Billing 15 digit</strong> dari aplikasi DJP → Serahkan nominal pembayaran → Simpan bukti setor (NTPN) sebagai arsip SPT.
+                </div>
+              </div>
+
+              <!-- SELECTED PAYMENT DISPLAY -->
+              <div id="selected-payment-display" class="hidden mt-5 bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-center gap-3">
+                <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 text-white">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/></svg>
+                </div>
+                <div>
+                  <p class="text-xs font-bold text-emerald-900">Metode dipilih: <span id="selected-payment-name" class="uppercase">—</span></p>
+                  <p class="text-xs text-emerald-700">Klik <strong>Kirim SPT &amp; Selesaikan</strong> untuk mencatat pelaporan.</p>
+                </div>
+              </div>
+
+              <div class="mt-6">
+                <button type="button" id="submit-report-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-base font-extrabold px-6 py-4 rounded-xl flex items-center gap-3 active:scale-95 shadow-lg transition">
+                  <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5 flex-shrink-0" xmlns="http://www.w3.org/2000/svg"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/></svg>
+                  <span>Kirim SPT &amp; Selesaikan Pembayaran</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Wizard Nav Buttons -->
+            <div class="flex justify-between border-t border-slate-200 pt-6 mt-12">
+              <button type="button" id="wizard-prev-btn" class="border-2 border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-sm font-extrabold px-5 py-3 rounded-lg flex items-center gap-2 active:scale-95 focus:outline-none" style="visibility: hidden;">
+                <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/></svg>
+                <span>Sebelumnya</span>
+              </button>
+              <button type="button" id="wizard-next-btn" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold px-5 py-3 rounded-lg flex items-center gap-2 active:scale-95 focus:outline-none">
+                <span>Selanjutnya</span>
+                <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8-8-8z" fill="currentColor"/></svg>
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: RIWAYAT SPT ==================== -->
+      <section id="tab-riwayat" class="tab-section protected-tab relative">
+        <!-- LOCK OVERLAY -->
+        <div class="absolute inset-0 z-10 bg-slate-50/70 backdrop-blur-md rounded-2xl flex items-center justify-center p-4" id="overlay-riwayat" style="display: none;">
+          <div class="bg-white border border-slate-200 p-8 sm:p-12 rounded-2xl shadow-lg max-w-md w-full text-center flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mb-6">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-heading font-extrabold text-slate-900 mb-2">Riwayat SPT Terkunci</h3>
+            <p class="text-slate-500 text-sm mb-6 leading-relaxed">Masuk akun terlebih dahulu untuk melihat riwayat pelaporan dan setoran pajak Anda.</p>
+            <button class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold px-6 py-3.5 rounded-xl transition shadow trigger-auth-modal-btn">Masuk Akun Sekarang</button>
+          </div>
+        </div>
+
+        <div class="border-b border-slate-200 pb-4 mb-6">
+          <h1 class="text-2xl font-extrabold font-heading text-slate-950 mb-1">Riwayat SPT &amp; Setoran Pajak</h1>
+          <p class="text-slate-500 text-sm">Rekam jejak pelaporan dan pembayaran pajak Anda terdaftar di KlikPajakku!.</p>
+        </div>
+
+        <!-- Summary Stats Riwayat -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
+          <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm text-center">
+            <div class="text-3xl font-extrabold font-heading text-blue-600 mb-1" id="stat-total-laporan">0</div>
+            <div class="text-xs font-semibold text-slate-500">Total Laporan</div>
+          </div>
+          <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm text-center">
+            <div class="text-3xl font-extrabold font-heading text-emerald-600 mb-1" id="stat-lunas">0</div>
+            <div class="text-xs font-semibold text-slate-500">Laporan Lunas</div>
+          </div>
+          <div class="bg-white border border-slate-200 p-5 rounded-xl shadow-sm text-center">
+            <div class="text-3xl font-extrabold font-heading text-red-500 mb-1" id="stat-belum">0</div>
+            <div class="text-xs font-semibold text-slate-500">Perlu Tindakan</div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden mb-6">
+          <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+            <h2 class="font-extrabold text-slate-900 text-sm">Rekap Pelaporan Pajak</h2>
+            <span class="text-xs text-slate-500">Diurutkan berdasarkan tahun terbaru</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left text-slate-800">
+              <thead>
+                <tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                  <th scope="col" class="px-6 py-4 font-extrabold text-xs uppercase tracking-wider">Tahun Pajak</th>
+                  <th scope="col" class="px-6 py-4 font-extrabold text-xs uppercase tracking-wider">Jenis Laporan</th>
+                  <th scope="col" class="px-6 py-4 font-extrabold text-xs uppercase tracking-wider">Penghasilan Neto</th>
+                  <th scope="col" class="px-6 py-4 font-extrabold text-xs uppercase tracking-wider">PPh Terutang</th>
+                  <th scope="col" class="px-6 py-4 font-extrabold text-xs uppercase tracking-wider">Tgl. Lapor</th>
+                  <th scope="col" class="px-6 py-4 font-extrabold text-xs uppercase tracking-wider">Status</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-blue-50 border border-blue-200 p-5 rounded-xl text-sm text-blue-900">
+          <p><strong>📋 Keterangan:</strong> Semua laporan berstatus "Lunas" berarti sudah tercatat di sistem. Laporan "Gagal/Kadaluarsa" perlu ditindaklanjuti segera dengan mengisi formulir baru di tab Hitung &amp; Lapor.</p>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: PANDUAN PAJAK ==================== -->
+      <section id="tab-panduan" class="tab-section">
+        <div class="border-b border-slate-200 pb-4 mb-8">
+          <h1 class="text-2xl font-extrabold font-heading text-slate-950 mb-1">Panduan Perpajakan Indonesia</h1>
+          <p class="text-slate-500 text-sm">Informasi lengkap mengenai peraturan, tarif, dan cara pelaporan pajak yang berlaku di Indonesia.</p>
+        </div>
+
+        <!-- TARIF PPH TERBARU -->
+        <div class="mb-10">
+          <h2 class="text-xl font-extrabold font-heading text-slate-900 mb-4">Tarif Progresif PPh 21 (UU HPP No.7/2021)</h2>
+          <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="bg-[#0f172a] text-white">
+                  <th class="px-6 py-4 text-left font-extrabold text-xs uppercase tracking-wider">Lapisan PKP (Per Tahun)</th>
+                  <th class="px-6 py-4 text-center font-extrabold text-xs uppercase tracking-wider">Tarif</th>
+                  <th class="px-6 py-4 text-right font-extrabold text-xs uppercase tracking-wider">Pajak Lapisan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr class="hover:bg-slate-50">
+                  <td class="px-6 py-4 text-slate-700">s/d Rp 60.000.000</td>
+                  <td class="px-6 py-4 text-center"><span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-extrabold text-xs">5%</span></td>
+                  <td class="px-6 py-4 text-right font-semibold text-slate-800">Maks. Rp 3.000.000</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="px-6 py-4 text-slate-700">Rp 60.000.001 – Rp 250.000.000</td>
+                  <td class="px-6 py-4 text-center"><span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full font-extrabold text-xs">15%</span></td>
+                  <td class="px-6 py-4 text-right font-semibold text-slate-800">Maks. Rp 28.500.000</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="px-6 py-4 text-slate-700">Rp 250.000.001 – Rp 500.000.000</td>
+                  <td class="px-6 py-4 text-center"><span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full font-extrabold text-xs">25%</span></td>
+                  <td class="px-6 py-4 text-right font-semibold text-slate-800">Maks. Rp 62.500.000</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="px-6 py-4 text-slate-700">Rp 500.000.001 – Rp 5.000.000.000</td>
+                  <td class="px-6 py-4 text-center"><span class="bg-red-100 text-red-700 px-3 py-1 rounded-full font-extrabold text-xs">30%</span></td>
+                  <td class="px-6 py-4 text-right font-semibold text-slate-800">Maks. Rp 1.350.000.000</td>
+                </tr>
+                <tr class="hover:bg-slate-50 bg-red-50/30">
+                  <td class="px-6 py-4 text-slate-700 font-semibold">Di atas Rp 5.000.000.000 <span class="ml-1 text-xs text-red-600 font-bold">(Baru UU HPP)</span></td>
+                  <td class="px-6 py-4 text-center"><span class="bg-red-600 text-white px-3 py-1 rounded-full font-extrabold text-xs">35%</span></td>
+                  <td class="px-6 py-4 text-right font-semibold text-slate-800">Tidak terbatas</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-slate-500 mt-3">* Berlaku sejak 1 Januari 2022 berdasarkan UU No. 7 Tahun 2021 tentang Harmonisasi Peraturan Perpajakan (HPP)</p>
+        </div>
+
+        <!-- TABEL PTKP -->
+        <div class="mb-10">
+          <h2 class="text-xl font-extrabold font-heading text-slate-900 mb-4">Tabel PTKP 2024 (PMK No.101/PMK.010/2016)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+              <div class="px-6 py-3 bg-slate-900 text-white">
+                <h3 class="font-extrabold text-sm">Wajib Pajak Tidak Kawin (TK)</h3>
+              </div>
+              <table class="w-full text-sm">
+                <tbody class="divide-y divide-slate-100">
+                  <tr class="hover:bg-slate-50"><td class="px-6 py-3 text-slate-600">TK/0 – 0 Tanggungan</td><td class="px-6 py-3 text-right font-extrabold text-slate-900">Rp 54.000.000</td></tr>
+                  <tr class="hover:bg-slate-50"><td class="px-6 py-3 text-slate-600">TK/1 – 1 Tanggungan</td><td class="px-6 py-3 text-right font-extrabold text-slate-900">Rp 58.500.000</td></tr>
+                  <tr class="hover:bg-slate-50"><td class="px-6 py-3 text-slate-600">TK/2 – 2 Tanggungan</td><td class="px-6 py-3 text-right font-extrabold text-slate-900">Rp 63.000.000</td></tr>
+                  <tr class="hover:bg-slate-50"><td class="px-6 py-3 text-slate-600">TK/3 – 3 Tanggungan</td><td class="px-6 py-3 text-right font-extrabold text-slate-900">Rp 67.500.000</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+              <div class="px-6 py-3 bg-slate-900 text-white">
+                <h3 class="font-extrabold text-sm">Wajib Pajak Kawin (K)</h3>
+              </div>
+              <table class="w-full text-sm">
+                <tbody class="divide-y divide-slate-100">
+                  <tr class="hover:bg-slate-50"><td class="px-6 py-3 text-slate-600">K/0 – 0 Tanggungan</td><td class="px-6 py-3 text-right font-extrabold text-slate-900">Rp 58.500.000</td></tr>
+                  <tr class="hover:bg-slate-50"><td class="px-6 py-3 text-slate-600">K/1 – 1 Tanggungan</td><td class="px-6 py-3 text-right font-extrabold text-slate-900">Rp 63.000.000</td></tr>
+                  <tr class="hover:bg-slate-50"><td class="px-6 py-3 text-slate-600">K/2 – 2 Tanggungan</td><td class="px-6 py-3 text-right font-extrabold text-slate-900">Rp 67.500.000</td></tr>
+                  <tr class="hover:bg-slate-50"><td class="px-6 py-3 text-slate-600">K/3 – 3 Tanggungan</td><td class="px-6 py-3 text-right font-extrabold text-slate-900">Rp 72.000.000</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="mb-10">
+          <h2 class="text-xl font-extrabold font-heading text-slate-900 mb-6">Pertanyaan Umum (FAQ) Perpajakan</h2>
+          <div class="space-y-4">
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+              <h3 class="font-extrabold text-slate-900 text-sm mb-2">📌 Kapan batas waktu pelaporan SPT Tahunan?</h3>
+              <p class="text-slate-500 text-xs leading-relaxed">Untuk Wajib Pajak Orang Pribadi, batas waktu pelaporan SPT Tahunan adalah <strong>31 Maret</strong> setiap tahun. Untuk Wajib Pajak Badan, batas waktu adalah <strong>30 April</strong>. Jika terlambat, dikenai sanksi administrasi Rp 100.000 untuk OP dan Rp 1.000.000 untuk Badan.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+              <h3 class="font-extrabold text-slate-900 text-sm mb-2">📌 Apa itu NPWP format baru (Coretax 2025)?</h3>
+              <p class="text-slate-500 text-xs leading-relaxed">Sejak implementasi Coretax DJP pada Januari 2025, NPWP Orang Pribadi berubah menjadi <strong>NIK 16 digit</strong> yang sama dengan KTP. NPWP Badan tetap menggunakan format 15 digit yang sudah ada. Anda bisa menggunakan salah satu untuk login.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+              <h3 class="font-extrabold text-slate-900 text-sm mb-2">📌 Bagaimana cara menghitung PPh 21 yang benar?</h3>
+              <p class="text-slate-500 text-xs leading-relaxed">Formula: <strong>PPh 21 = (Penghasilan Bruto - Biaya Jabatan - Iuran Pensiun - PTKP) × Tarif Progresif</strong>. Biaya jabatan sebesar 5% dari bruto, maksimal Rp 6.000.000/tahun. PTKP disesuaikan dengan status perkawinan dan jumlah tanggungan.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+              <h3 class="font-extrabold text-slate-900 text-sm mb-2">📌 Apa itu PPh Kurang Bayar dan Lebih Bayar?</h3>
+              <p class="text-slate-500 text-xs leading-relaxed"><strong>Kurang Bayar</strong> terjadi jika PPh terutang lebih besar dari PPh yang sudah dipotong/disetor sepanjang tahun — selisihnya wajib dibayar paling lambat 31 Maret. <strong>Lebih Bayar</strong> terjadi jika pajak yang dipotong melebihi terutang — WP berhak mengajukan restitusi ke KPP.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- INFO CORETAX 2025 -->
+        <div class="bg-gradient-to-br from-blue-900 to-blue-700 text-white rounded-2xl p-8">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
+              <svg class="w-7 h-7 text-[#f4c34a]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold font-heading mb-2 text-[#f4c34a]">Pembaruan Coretax DJP 2025</h3>
+              <p class="text-blue-200 text-sm leading-relaxed mb-4">Per Januari 2025, DJP mengimplementasikan sistem Coretax yang merevolusi administrasi perpajakan Indonesia. NPWP kini menggunakan NIK, dan seluruh layanan terintegrasi dalam satu platform digital.</p>
+              <ul class="space-y-2 text-sm text-blue-100">
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> NPWP OP = NIK 16 digit</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> e-Filing terintegrasi langsung</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Verifikasi identitas real-time</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Notifikasi kewajiban pajak otomatis</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: TENTANG ==================== -->
+      <section id="tab-tentang" class="tab-section">
+        <div class="border-b border-slate-200 pb-4 mb-8">
+          <h1 class="text-2xl font-extrabold font-heading text-slate-950 mb-1">Tentang KlikPajakku!</h1>
+          <p class="text-slate-500 text-sm">Portal perpajakan digital yang inklusif, aksesibel, dan mudah digunakan oleh semua kalangan masyarakat.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div class="bg-white border border-slate-200 p-8 rounded-2xl shadow-sm">
+            <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center mb-6">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"/></svg>
+            </div>
+            <h2 class="text-lg font-heading font-extrabold text-slate-900 mb-3.5">Visi &amp; Misi KlikPajakku!</h2>
+            <p class="text-slate-500 text-sm leading-relaxed">KlikPajakku! dikembangkan sebagai prototype inovasi digital untuk menjembatani kesenjangan aksesibilitas dalam layanan perpajakan. Kami percaya bahwa setiap warga negara berhak mendapatkan akses administrasi pajak yang mudah, transparan, dan inklusif tanpa terkecuali.</p>
+          </div>
+
+          <div class="bg-white border border-slate-200 p-8 rounded-2xl shadow-sm">
+            <div class="w-14 h-14 bg-amber-50 text-amber-600 rounded-lg flex items-center justify-center mb-6">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="currentColor"/></svg>
+            </div>
+            <h2 class="text-lg font-heading font-extrabold text-slate-900 mb-3.5">Fokus Aksesibilitas</h2>
+            <div class="space-y-4">
+              <div class="bg-slate-50 border border-slate-100 p-4 rounded-lg">
+                <h3 class="text-sm font-extrabold text-slate-900 mb-1">👴 Ramah Lansia</h3>
+                <p class="text-slate-500 text-xs leading-relaxed">Formulir bertahap yang disederhanakan, ukuran teks dapat dibesarkan 3 level, dan panduan audio otomatis berbahasa Indonesia.</p>
+              </div>
+              <div class="bg-slate-50 border border-slate-100 p-4 rounded-lg">
+                <h3 class="text-sm font-extrabold text-slate-900 mb-1">👁️ Mode Buta Warna</h3>
+                <p class="text-slate-500 text-xs leading-relaxed">Toggle mode grayscale yang mengubah seluruh tampilan menjadi hitam, putih, dan abu-abu untuk kemudahan pengguna buta warna.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 p-8 rounded-2xl shadow-sm md:col-span-2">
+            <div class="w-14 h-14 bg-red-50 text-red-600 rounded-lg flex items-center justify-center mb-6">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" fill="currentColor"/></svg>
+            </div>
+            <h2 class="text-lg font-heading font-extrabold text-slate-900 mb-3.5">Disclaimer &amp; Batasan Sistem</h2>
+            <div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mb-4">
+              <p class="text-amber-800 text-sm font-bold">⚠️ Perhatian: Ini adalah Prototype Simulasi</p>
+            </div>
+            <p class="text-slate-500 text-sm leading-relaxed">KlikPajakku! merupakan <strong>High-Fidelity Front-End Prototype</strong> untuk simulasi dan pengujian antarmuka perpajakan. Seluruh data yang diinput tidak dikirimkan ke server manapun, tidak memproses transaksi keuangan asli, dan tidak terhubung ke sistem DJP resmi. Data hanya diproses di memori lokal browser perangkat Anda.</p>
+          </div>
+        </div>
+
+        <!-- Tim & Versi -->
+        <div class="bg-slate-900 text-white rounded-2xl p-8 text-center">
+          <div class="w-16 h-16 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7L12 12L22 7L12 2Z" fill="currentColor"/><path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h2 class="font-heading text-2xl font-extrabold mb-2 text-[#f4c34a]">KlikPajakku!</h2>
+          <p class="text-slate-400 text-sm mb-4">Versi 2.0 — Portal Simulasi Perpajakan Digital Inklusif</p>
+          <p class="text-slate-500 text-xs">© 2026 KlikPajakku!. Dikembangkan sebagai prototype akademik untuk inovasi layanan publik perpajakan digital yang inklusif. Direktorat Jenderal Pajak, Kementerian Keuangan Republik Indonesia.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- CONFIRMATION MODAL -->
+  <div id="confirmation-modal" class="modal fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-overlay absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+    <div class="relative bg-white max-w-lg w-full rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col modal-wrapper">
+      <div class="bg-slate-50 border-b border-slate-200 p-5 flex justify-between items-center">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-6 h-6 text-amber-500" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" fill="currentColor"/>
+          </svg>
+          <h2 class="text-base font-extrabold font-heading text-slate-950" id="modal-title">Konfirmasi Pengiriman SPT</h2>
+        </div>
+        <button id="modal-close-x" class="text-slate-400 hover:text-slate-700 w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 transition" aria-label="Tutup Dialog">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <div class="p-6">
+        <p class="text-sm text-slate-500 mb-5 leading-relaxed">Anda akan mengirimkan SPT Tahunan dengan data berikut. Pastikan semua data sudah benar sebelum melanjutkan.</p>
+        <div class="bg-slate-50 border border-slate-200 p-5 rounded-lg text-slate-800 text-sm font-semibold space-y-2">
+          <div><strong>NPWP/NIK:</strong> <span id="modal-npwp-val">-</span></div>
+          <div><strong>PPh 21 Terutang:</strong> <span id="modal-tax-val" class="text-amber-700">-</span></div>
+          <div><strong>Kurang/Lebih Bayar:</strong> <span id="modal-selisih-val">-</span></div>
+        </div>
+      </div>
+      <div class="p-5 border-t border-slate-200 bg-slate-50 flex justify-end gap-3 flex-wrap">
+        <button id="modal-cancel-btn" class="border-2 border-slate-200 bg-white text-slate-700 hover:bg-slate-100 text-sm font-extrabold px-4 py-2.5 rounded-lg active:scale-95">Batal</button>
+        <button id="modal-confirm-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold px-4 py-2.5 rounded-lg active:scale-95">Ya, Kirim SPT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL (LOGIN / DAFTAR) -->
+  <div id="auth-modal" class="modal fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-overlay absolute inset-0 bg-slate-950/60 backdrop-blur-sm" id="auth-modal-overlay"></div>
+    <div class="relative bg-white max-w-md w-full rounded-2xl shadow-2xl border border-slate-200 overflow-hidden modal-wrapper">
+      
+      <!-- Header Modal -->
+      <div class="bg-[#0f172a] px-8 pt-8 pb-6 text-white relative">
+        <button id="auth-modal-close" class="absolute top-4 right-4 text-slate-400 hover:text-white w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition" aria-label="Tutup Panel Masuk">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="currentColor"/></svg>
+        </button>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7L12 12L22 7L12 2Z" fill="currentColor"/><path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="font-heading text-lg font-extrabold text-white">KlikPajakku!</div>
+            <div class="text-xs text-slate-400">Portal Pajak Digital Resmi</div>
+          </div>
+        </div>
+
+        <!-- Tab Toggle -->
+        <div class="flex bg-white/10 rounded-lg p-1 gap-1">
+          <button id="auth-tab-login-btn" class="flex-1 text-center font-semibold text-sm py-2 rounded-md bg-white text-slate-900 transition auth-tab-trigger active">Masuk</button>
+          <button id="auth-tab-register-btn" class="flex-1 text-center font-semibold text-sm py-2 rounded-md text-slate-300 hover:text-white transition auth-tab-trigger">Daftar Akun</button>
+        </div>
+      </div>
+
+      <!-- Form Panel -->
+      <div class="p-8">
+
+        <!-- LOGIN FORM -->
+        <div id="auth-login-form-block" class="auth-form-content active">
+          <h2 class="font-heading text-xl font-black text-slate-900 mb-1" id="auth-modal-title">Selamat Datang</h2>
+          <p class="text-slate-500 text-xs mb-5">Masuk menggunakan NIK atau NPWP terdaftar Anda.</p>
+          <form id="login-form">
+            <!-- NIK/NPWP -->
+            <div class="mb-4">
+              <label for="login-npwp" class="block text-xs font-bold text-slate-700 mb-1.5">NIK / NPWP <span class="text-red-500">*</span></label>
+              <input type="text" id="login-npwp" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 transition" placeholder="Masukkan 16 digit NIK atau 15 digit NPWP" required inputmode="numeric" autocomplete="username" maxlength="16">
+              <p class="text-xs text-slate-400 mt-1">Format baru Coretax 2025: gunakan NIK 16 digit</p>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-5">
+              <label for="login-password" class="block text-xs font-bold text-slate-700 mb-1.5">Kata Sandi <span class="text-red-500">*</span></label>
+              <div class="relative flex items-center">
+                <input type="password" id="login-password" class="w-full bg-slate-50 border border-slate-300 rounded-lg pl-4 pr-12 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 transition" placeholder="Masukkan kata sandi Anda" required autocomplete="current-password">
+                <button type="button" id="login-password-toggle" class="absolute right-3 p-1.5 rounded-md hover:bg-slate-100 text-slate-500" aria-label="Tampilkan Kata Sandi">
+                  <svg class="w-4 h-4" id="password-eye-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="auth-error-msg-block text-xs font-bold text-red-500 min-h-[1.2rem] mb-3" id="login-error-field" aria-live="polite"></div>
+
+            <!-- Akun Demo Info -->
+            <div class="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg text-xs text-blue-700">
+              <strong>Demo:</strong> NIK <code class="bg-blue-100 px-1 rounded">1234567890123456</code> / Sandi: <code class="bg-blue-100 px-1 rounded">rahasia</code>
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm py-3.5 rounded-lg active:scale-98 transition shadow-sm mb-4 flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z" fill="currentColor"/></svg>
+              Masuk ke KlikPajakku!
+            </button>
+            
+            <div class="text-center text-xs text-slate-500">
+              Belum punya akun? <button type="button" id="auth-switch-to-reg" class="text-blue-600 hover:underline font-bold">Daftar sekarang</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div id="auth-register-form-block" class="auth-form-content">
+          <h2 class="font-heading text-xl font-black text-slate-900 mb-1">Buat Akun Baru</h2>
+          <p class="text-slate-500 text-xs mb-5">Daftar menggunakan NIK dan NPWP yang terdaftar di DJP.</p>
+          <form id="register-form">
+            <div class="mb-3">
+              <label for="reg-name" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap <span class="text-red-500">*</span></label>
+              <input type="text" id="reg-name" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:border-blue-500 transition" placeholder="Sesuai KTP/identitas resmi" required autocomplete="name">
+            </div>
+            <div class="mb-3">
+              <label for="reg-npwp" class="block text-xs font-bold text-slate-700 mb-1.5">NIK / NPWP <span class="text-red-500">*</span></label>
+              <input type="text" id="reg-npwp" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:border-blue-500 transition" maxlength="16" placeholder="16 digit NIK atau 15 digit NPWP" required inputmode="numeric">
+              <p class="text-xs text-slate-400 mt-1">Gunakan NIK 16 digit sesuai KTP (Coretax 2025)</p>
+            </div>
+            <div class="mb-4">
+              <label for="reg-password" class="block text-xs font-bold text-slate-700 mb-1.5">Kata Sandi <span class="text-red-500">*</span></label>
+              <input type="password" id="reg-password" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:border-blue-500 transition" placeholder="Buat kata sandi yang kuat" required autocomplete="new-password">
+            </div>
+
+            <div class="auth-error-msg-block text-xs font-bold text-red-500 min-h-[1.2rem] mb-3" id="register-error-field" aria-live="polite"></div>
+
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm py-3.5 rounded-lg active:scale-98 transition shadow-sm mb-4">Daftar &amp; Masuk Otomatis</button>
+            
+            <div class="text-center text-xs text-slate-500">
+              Sudah punya akun? <button type="button" id="auth-switch-to-login" class="text-blue-600 hover:underline font-bold">Masuk di sini</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-notification" class="toast" role="alert" aria-live="assertive">
+    <div class="toast-body">
+      <span class="toast-icon">✓</span>
+      <span class="toast-message" id="toast-msg-text">Laporan Pajak Berhasil Dikirim!</span>
+    </div>
+  </div>
+
+  <!-- INSTITUTIONAL FOOTER -->
+  <footer class="bg-[#0f172a] text-slate-400 py-16 border-t-4 border-blue-700 text-sm main-footer">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
+      <!-- Brand -->
+      <div class="md:col-span-1">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-gradient-to-br from-blue-700 to-blue-900 rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7L12 12L22 7L12 2Z" fill="currentColor"/><path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="font-heading text-white font-extrabold text-base">KlikPajakku!</div>
+            <div class="text-[10px] text-slate-500 uppercase tracking-wider">Portal Pajak Digital</div>
+          </div>
+        </div>
+        <p class="text-xs leading-relaxed text-slate-500">Portal simulasi perpajakan digital inklusif untuk memudahkan wajib pajak Indonesia.</p>
+      </div>
+
+      <!-- Kontak -->
+      <div>
+        <h4 class="text-white font-extrabold text-xs mb-4 tracking-wider uppercase">Kontak &amp; Alamat</h4>
+        <p class="text-xs leading-relaxed text-slate-400">
+          <strong>Kantor Pusat DJP</strong><br>
+          Jl. Jenderal Gatot Subroto No. 40-42, Jakarta 12190<br>
+          <br>
+          Kring Pajak: <strong class="text-white">1500200</strong><br>
+          Email: <span class="text-slate-300">pengaduan@pajak.go.id</span>
+        </p>
+      </div>
+
+      <!-- Navigasi -->
+      <div>
+        <h4 class="text-white font-extrabold text-xs mb-4 tracking-wider uppercase">Layanan Cepat</h4>
+        <ul class="flex flex-col gap-2 list-none text-xs">
+          <li><a href="https://www.pajak.go.id" target="_blank" class="text-slate-400 hover:text-white transition">Situs Resmi DJP (pajak.go.id)</a></li>
+          <li><a href="https://efiling.pajak.go.id" target="_blank" class="text-slate-400 hover:text-white transition">e-Filing SPT Online</a></li>
+          <li><a href="https://ereg.pajak.go.id" target="_blank" class="text-slate-400 hover:text-white transition">Pendaftaran NPWP Online</a></li>
+          <li><a href="#" class="text-slate-400 hover:text-white transition">Panduan Pengguna</a></li>
+          <li><a href="#" class="text-slate-400 hover:text-white transition">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+
+      <!-- Disclaimer -->
+      <div>
+        <h4 class="text-white font-extrabold text-xs mb-4 tracking-wider uppercase">Disclaimer</h4>
+        <p class="text-[11px] leading-relaxed text-slate-500">
+          © 2026 KlikPajakku!. Hak Cipta Dilindungi.<br><br>
+          Portal ini merupakan <strong class="text-slate-400">High-Fidelity Prototype</strong> akademik. Tidak memproses transaksi pajak asli dan tidak terhubung ke sistem DJP resmi.
+        </p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-white/5 flex flex-wrap justify-between items-center gap-4 text-xs text-slate-600">
+      <span>© 2026 KlikPajakku! — Portal Simulasi Perpajakan Digital Inklusif Indonesia</span>
+      <span>Direktorat Jenderal Pajak · Kementerian Keuangan Republik Indonesia</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+/* ==========================================================================
+   KlikPajakku - Core Accessibility Override Stylesheet
+   Revisi 2.0 - Portal Pajak Digital Resmi
+   ========================================================================== */
+
+/* 1. DYNAMIC ACCESSIBILITY FONT RESIZER */
+:root {
+  --text-scale: 1.0;
+}
+
+html.font-normal { --text-scale: 1.0; }
+html.font-medium { --text-scale: 1.25; }
+html.font-large  { --text-scale: 1.5; }
+
+html {
+  font-size: calc(16px * var(--text-scale)) !important;
+}
+
+/* Keyboard focus rings */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #2563eb !important;
+  outline-offset: 3px !important;
+}
+
+/* ==========================================================================
+   2. MODE BUTA WARNA — GRAYSCALE (Black, White, Grey only)
+   Aktif saat body.theme-colorblind-bw
+   ========================================================================== */
+body.theme-colorblind-bw {
+  filter: grayscale(100%) !important;
+  -webkit-filter: grayscale(100%) !important;
+}
+
+/* Semua elemen turunan juga ikut grayscale lewat CSS filter di atas.
+   Tidak perlu tambahan rules — grayscale filter sudah menangani semua.
+   Hanya beberapa exception untuk tetap mempertahankan keterbacaan. */
+
+body.theme-colorblind-bw button:focus-visible,
+body.theme-colorblind-bw input:focus-visible,
+body.theme-colorblind-bw select:focus-visible {
+  outline: 3px solid #000000 !important;
+  outline-offset: 3px !important;
+  filter: none !important;
+}
+
+/* Status indicator tetap mudah dibaca di mode grayscale */
+body.theme-colorblind-bw .status-cell.success,
+body.theme-colorblind-bw .status-cell.failed {
+  border: 2px solid #333 !important;
+  font-weight: 900 !important;
+}
+
+/* ==========================================================================
+   3. ACCESSIBILITY TOGGLE SWITCH
+   ========================================================================== */
+.switch-container {
+  position: relative;
+  display: inline-block;
+  width: 56px;
+  height: 30px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.switch-container input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider-switch {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #cbd5e1;
+  transition: all 0.3s ease;
+  border-radius: 30px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.slider-switch:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+input:checked + .slider-switch {
+  background-color: #10b981;
+}
+
+input:focus-visible + .slider-switch {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+input:checked + .slider-switch:before {
+  transform: translateX(26px);
+}
+
+/* ==========================================================================
+   4. SPA TAB TRANSITIONS
+   ========================================================================== */
+.tab-section {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.tab-section.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   5. MODAL OVERLAY
+   ========================================================================== */
+.modal {
+  display: none;
+}
+.modal.open {
+  display: flex;
+}
+
+/* ==========================================================================
+   6. AUTH FORM CONTENT SWITCHER
+   ========================================================================== */
+.auth-form-content {
+  display: none !important;
+}
+.auth-form-content.active {
+  display: block !important;
+}
+
+/* Auth Tab Active State */
+.auth-tab-trigger {
+  transition: all 0.2s ease;
+}
+
+/* ==========================================================================
+   7. ACCESSIBILITY DRAWER (Side Panel Slider)
+   ========================================================================== */
+.acc-drawer {
+  overflow: hidden;
+}
+
+.acc-drawer .drawer-content {
+  right: 0 !important;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease !important;
+}
+
+.acc-drawer.open {
+  visibility: visible;
+}
+
+.acc-drawer.open .drawer-overlay {
+  opacity: 1;
+}
+
+.acc-drawer.open .drawer-content {
+  transform: translateX(0) !important;
+}
+
+/* ==========================================================================
+   8. NAVIGATION TAB ACTIVE STATE
+   ========================================================================== */
+.nav-tab.active {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+/* ==========================================================================
+   9. MOBILE NAV HAMBURGER
+   ========================================================================== */
+.mobile-menu-toggle.open .hamburger-bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.mobile-menu-toggle.open .hamburger-bar:nth-child(2) {
+  opacity: 0;
+}
+.mobile-menu-toggle.open .hamburger-bar:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Mobile Nav open state */
+@media (max-width: 767px) {
+  #main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    z-index: 50;
+  }
+
+  #main-nav.open {
+    display: block;
+  }
+
+  #main-nav .nav-list {
+    flex-direction: column;
+    gap: 0;
+    padding: 8px;
+  }
+
+  #main-nav .nav-list li {
+    width: 100%;
+  }
+
+  #main-nav .nav-tab {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 12px 16px;
+  }
+}
+
+/* ==========================================================================
+   10. WIZARD STEP TRACKER
+   ========================================================================== */
+.tracker-step {
+  transition: color 0.3s ease;
+}
+
+.tracker-step.active .step-number {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+  color: white;
+}
+
+.tracker-step.active .step-label {
+  color: #1d4ed8;
+  font-weight: 800;
+}
+
+.tracker-step.completed .step-number {
+  background-color: #10b981;
+  border-color: #10b981;
+  color: white;
+  font-size: 0;
+}
+
+.tracker-step.completed .step-number::after {
+  content: "✓";
+  font-size: 0.875rem;
+}
+
+.tracker-line.active {
+  background-color: #10b981;
+}
+
+/* ==========================================================================
+   11. WIZARD STEP CONTENT
+   ========================================================================== */
+.wizard-step-content {
+  display: none;
+  animation: fadeStepIn 0.3s ease;
+}
+
+.wizard-step-content.active {
+  display: block;
+}
+
+@keyframes fadeStepIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ==========================================================================
+   12. INPUT STATUS INDICATORS (NPWP Validation)
+   ========================================================================== */
+.input-status-indicator {
+  color: transparent;
+  transition: color 0.2s;
+}
+
+.input-status-indicator.success {
+  color: #10b981;
+}
+
+.input-status-indicator.failed {
+  color: #ef4444;
+}
+
+/* ==========================================================================
+   13. TOAST NOTIFICATION
+   ========================================================================== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.toast-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #0f172a;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  font-size: 0.875rem;
+  font-weight: 600;
+  min-width: 280px;
+  max-width: 400px;
+  border-left: 4px solid #10b981;
+}
+
+.toast-icon {
+  color: #10b981;
+  font-size: 1rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   14. FONT RESIZER BUTTON ACTIVE STATE
+   ========================================================================== */
+.accessibility-toggle-btn {
+  transition: all 0.2s ease;
+}
+
+.accessibility-toggle-btn.active {
+  background-color: #1d4ed8 !important;
+  color: white !important;
+  border-color: #1d4ed8 !important;
+}
+
+/* ==========================================================================
+   15. LOCK CARD (Protected Tab Overlay)
+   ========================================================================== */
+.lock-badge {
+  display: inline-block;
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   16. SCROLLBAR STYLING
+   ========================================================================== */
+.drawer-body::-webkit-scrollbar {
+  width: 4px;
+}
+.drawer-body::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+.drawer-body::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.drawer-body::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ==========================================================================
+   17. CARD HOVER EFFECTS
+   ========================================================================== */
+.service-card-modern {
+  transition: box-shadow 0.3s ease, transform 0.2s ease, border-color 0.3s ease;
+}
+
+.service-card-modern:hover {
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   18. RESPONSIVE TABLE
+   ========================================================================== */
+@media (max-width: 640px) {
+  #history-table-body tr td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 16px;
+    border-bottom: none;
+  }
+  #history-table-body tr td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #64748b;
+    font-size: 0.75rem;
+  }
+  #history-table-body tr {
+    border-bottom: 1px solid #e2e8f0;
+    display: block;
+    padding: 8px 0;
+  }
+}
+
+/* ==========================================================================
+   20. PAYMENT CATEGORY TABS & METHOD CARDS
+   ========================================================================== */
+.pay-cat-content {
+  animation: fadeStepIn 0.25s ease;
+}
+
+.pay-method-card:has(input:checked) {
+  border-color: #2563eb !important;
+  background-color: #eff6ff !important;
+}
+
+.pay-method-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+@media print {
+  .sticky, header, footer, .acc-drawer, #toast-notification,
+  #auth-modal, #confirmation-modal, .nav-list, #mobile-toggle {
+    display: none !important;
+  }
+  body { font-size: 12px; }
+  .tab-section { display: block !important; opacity: 1 !important; }
+}
