@@ -1345,8 +1345,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Load accessibility settings
     const savedFontSize = localStorage.getItem('kp-font-size') || 'normal';
-    const savedVoiceActiveVal = localStorage.getItem('kp-voice-active');
-    const savedVoiceActive = savedVoiceActiveVal === null ? true : (savedVoiceActiveVal === 'true');
+    const savedVoiceActive = localStorage.getItem('kp-voice-active') === 'true';
     const savedColorblind = localStorage.getItem('kp-colorblind') === 'true';
 
     applyFontSize(savedFontSize);
