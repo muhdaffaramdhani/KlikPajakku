@@ -1300,12 +1300,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const isLunas = row.code === 'success';
 
       tr.innerHTML = `
-        <td class="px-6 py-5 border-b border-slate-100 text-sm font-semibold"><strong class="font-heading text-base">${row.year}</strong></td>
-        <td class="px-6 py-5 border-b border-slate-100 text-sm text-slate-600">${row.type}</td>
-        <td class="px-6 py-5 border-b border-slate-100 text-sm font-semibold text-slate-700">${row.grossIncome ? formatRupiah(row.grossIncome) : '-'}</td>
-        <td class="px-6 py-5 border-b border-slate-100 text-sm font-bold text-slate-900">${formatRupiah(row.taxDue)}</td>
-        <td class="px-6 py-5 border-b border-slate-100 text-sm text-slate-500">${row.tanggalLapor || '—'}</td>
-        <td class="px-6 py-5 border-b border-slate-100 text-sm">
+        <td data-label="Tahun Pajak" class="px-6 py-5 border-b border-slate-100 text-sm font-semibold"><strong class="font-heading text-base">${row.year}</strong></td>
+        <td data-label="Jenis Laporan" class="px-6 py-5 border-b border-slate-100 text-sm text-slate-600">${row.type}</td>
+        <td data-label="Penghasilan Neto" class="px-6 py-5 border-b border-slate-100 text-sm font-semibold text-slate-700">${row.grossIncome ? formatRupiah(row.grossIncome) : '-'}</td>
+        <td data-label="PPh Terutang" class="px-6 py-5 border-b border-slate-100 text-sm font-bold text-slate-900">${formatRupiah(row.taxDue)}</td>
+        <td data-label="Tgl. Lapor" class="px-6 py-5 border-b border-slate-100 text-sm text-slate-500">${row.tanggalLapor || '—'}</td>
+        <td data-label="Status" class="px-6 py-5 border-b border-slate-100 text-sm">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 ${isLunas ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-red-700 border border-red-200'} rounded-full font-extrabold text-xs">
             <span class="font-black">${isLunas ? '✓' : '✗'}</span>
             <span>${row.status}</span>

@@ -392,22 +392,40 @@ input:checked + .slider-switch:before {
    18. RESPONSIVE TABLE
    ========================================================================== */
 @media (max-width: 640px) {
+  #tab-riwayat table, 
+  #tab-riwayat thead, 
+  #tab-riwayat tbody, 
+  #tab-riwayat th, 
+  #tab-riwayat td, 
+  #tab-riwayat tr {
+    display: block !important;
+  }
+  #tab-riwayat table thead {
+    display: none !important;
+  }
+  #history-table-body tr {
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    margin-bottom: 16px !important;
+    padding: 6px 0 !important;
+    background: #fff !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
+  }
   #history-table-body tr td {
-    display: flex;
-    justify-content: space-between;
-    padding: 8px 16px;
-    border-bottom: none;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 12px 16px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+  }
+  #history-table-body tr td:last-child {
+    border-bottom: none !important;
   }
   #history-table-body tr td::before {
     content: attr(data-label);
     font-weight: 700;
     color: #64748b;
     font-size: 0.75rem;
-  }
-  #history-table-body tr {
-    border-bottom: 1px solid #e2e8f0;
-    display: block;
-    padding: 8px 0;
   }
 }
 
