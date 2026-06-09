@@ -746,7 +746,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Auto-calculate
       performTaxCalculation();
 
-      showToast('✨ Data contoh telah diisi & pajak dihitung otomatis! Lanjut ke langkah berikutnya.');
+      showToast('Data contoh telah diisi & pajak dihitung otomatis! Lanjut ke langkah berikutnya.');
       speak('Data contoh telah diisi otomatis. Lanjutkan ke langkah berikutnya.');
     });
   }
@@ -959,25 +959,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const { pkp, grossAnnual, ptkp, biayaJabatanAnnual, iuranPensiunAnnual, pphDipotong, pphTerutang } = params;
 
     if (pkp <= 0) {
-      saran.push('✅ Penghasilan Anda di bawah PTKP — Anda tidak terutang pajak PPh 21 tahun ini!');
+      saran.push('Penghasilan Anda di bawah PTKP — Anda tidak terutang pajak PPh 21 tahun ini!');
     }
     if (biayaJabatanAnnual >= 6000000) {
-      saran.push('ℹ️ Biaya jabatan Anda sudah mencapai batas maksimum Rp 6.000.000/tahun.');
+      saran.push('Biaya jabatan Anda sudah mencapai batas maksimum Rp 6.000.000/tahun.');
     }
     if (iuranPensiunAnnual > 0) {
-      saran.push(`💼 Iuran pensiun/BPJS sebesar ${formatRupiah(iuranPensiunAnnual)} telah dikurangkan dari penghasilan neto.`);
+      saran.push(`Iuran pensiun/BPJS sebesar ${formatRupiah(iuranPensiunAnnual)} telah dikurangkan dari penghasilan neto.`);
     }
     if (pphDipotong > pphTerutang && pphTerutang > 0) {
-      saran.push(`💰 PPh Anda LEBIH BAYAR sebesar ${formatRupiah(pphDipotong - pphTerutang)}. Anda berhak mengajukan restitusi ke KPP setempat.`);
+      saran.push(`PPh Anda LEBIH BAYAR sebesar ${formatRupiah(pphDipotong - pphTerutang)}. Anda berhak mengajukan restitusi ke KPP setempat.`);
     }
     if (pphDipotong < pphTerutang) {
-      saran.push(`⚠️ PPh Anda KURANG BAYAR ${formatRupiah(pphTerutang - pphDipotong)}. Harap setor ke bank persepsi/ATM/internet banking sebelum 31 Maret menggunakan kode billing.`);
+      saran.push(`PPh Anda KURANG BAYAR ${formatRupiah(pphTerutang - pphDipotong)}. Harap setor ke bank persepsi/ATM/internet banking sebelum 31 Maret menggunakan kode billing.`);
     }
     if (pkp > 0 && pkp <= 60000000) {
-      saran.push('📋 PKP Anda masuk lapisan 5% — tarif terendah. Pertahankan pengelolaan penghasilan Anda.');
+      saran.push('PKP Anda masuk lapisan 5% — tarif terendah. Pertahankan pengelolaan penghasilan Anda.');
     }
     if (pkp > 500000000) {
-      saran.push('📊 PKP Anda masuk lapisan 30% atau lebih. Pertimbangkan konsultasi dengan Konsultan Pajak untuk optimasi pajak yang legal.');
+      saran.push('PKP Anda masuk lapisan 30% atau lebih. Pertimbangkan konsultasi dengan Konsultan Pajak untuk optimasi pajak yang legal.');
     }
 
     return saran;
